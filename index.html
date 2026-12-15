@@ -357,6 +357,21 @@ input,textarea,select{font-size:16px}
 .mem-row{display:flex;flex-direction:column;gap:2px;align-items:center}.mem-row small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .mem-digits .bad{color:#ff7b72}.mem-digits .good{color:#56d364}
 .mem-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:90%}.mem-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15)}.mem-dots i.on{background:var(--accent)}
+.gm-ready{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gm-ready small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff9b94}
+.gm-ready b{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;border:3px solid #ff6b63;background:rgba(255,107,99,.12);color:#ff6b63;font-size:54px;font-weight:800;animation:rdy .7s ease-out both}
+@keyframes rdy{from{transform:scale(1.25);opacity:.3}to{transform:scale(1);opacity:1}}
+.tz-stage{min-height:150px;gap:4px}
+.tz-q{font-size:15px;color:var(--text-muted)}
+.tz-q b{color:#fff}
+.tz-time{font-size:46px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-city{font-size:24px;font-weight:800;color:var(--accent)}
+.tz-days{margin:0 0 10px}
+.dg-stage{min-height:150px;gap:6px}
+.dg-date{font-size:26px;font-weight:800;color:#fff;line-height:1.2}
+.dg-and{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.dg-q{font-size:15px;color:var(--text-muted)}
+#time-bar,#ex-bar,#gm-bar{transition:none}
 </style>
 </head>
 <body>
@@ -567,6 +582,10 @@ input,textarea,select{font-size:16px}
     <div class="toggle-row"><span>Only my weak spots</span><input type="checkbox" id="weak-chk"></div>
     <div class="sub">Drills facts you've missed or answered slowly. They only leave the list after good recalls on separate days.</div>
   </div>
+  <div class="control-block">
+    <div class="toggle-row"><span>Confirm each answer with Enter</span><input type="checkbox" id="confirm-chk"></div>
+    <div class="sub">Nothing is accepted by itself. You press Enter (or the button) to submit, so a stray digit never counts.</div>
+  </div>
   <div class="note" id="setup-status"></div>
   <div class="note" id="setup-note"></div>
   <button class="primary-btn green" id="start-btn">Start test</button>
@@ -765,6 +784,47 @@ input,textarea,select{font-size:16px}
   <div class="row2 wrapact" id="dht-actions"></div>
 </div>
 
+<!-- DATE GAP -->
+<div class="card hidden" id="dg-setup-view">
+  <h2>Days between dates</h2>
+  <div class="fine" style="text-align:left;margin-bottom:12px">Two dates appear. Type how many days there are between them. The gap counts from one date to the other, so 1 March to 3 March is 2 days.</div>
+  <div id="dg-setup-body"></div>
+  <button class="primary-btn" id="dg-start" style="margin-top:6px">Start</button>
+  <button class="secondary-btn" id="dg-setup-back">&larr; Back</button>
+</div>
+<div class="card hidden" id="dg-view">
+  <div class="header-stats">
+    <button class="metric" id="dg-end">&larr; End</button>
+    <span class="metric" id="dg-info">&nbsp;</span>
+    <span class="metric" id="dg-score">--</span>
+  </div>
+  <div class="gm-stage dg-stage" id="dg-stage"></div>
+  <div class="gm-msg" id="dg-msg"></div>
+  <input type="text" class="input-box" id="dg-input" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="5" aria-label="Number of days">
+  <div class="row2 wrapact" id="dg-actions"></div>
+</div>
+
+<!-- TIME ZONES -->
+<div class="card hidden" id="tz-setup-view">
+  <h2>Time zones</h2>
+  <div class="fine" style="text-align:left;margin-bottom:12px">"It is 14:30 in London. What time is it in Tokyo?" Type the time in 24-hour form, set the day if it is not the same one, and press Enter.</div>
+  <div id="tz-setup-body"></div>
+  <button class="primary-btn" id="tz-start" style="margin-top:6px">Start</button>
+  <button class="secondary-btn" id="tz-setup-back">&larr; Back</button>
+</div>
+<div class="card hidden" id="tz-view">
+  <div class="header-stats">
+    <button class="metric" id="tz-end">&larr; End</button>
+    <span class="metric" id="tz-info">&nbsp;</span>
+    <span class="metric" id="tz-score">--</span>
+  </div>
+  <div class="gm-stage tz-stage" id="tz-stage"></div>
+  <div class="tabs tz-days hidden" id="tz-days"><button class="etab" data-tzd="-1">Day before</button><button class="etab active" data-tzd="0">Same day</button><button class="etab" data-tzd="1">Next day</button></div>
+  <div class="gm-msg" id="tz-msg"></div>
+  <input type="text" class="input-box" id="tz-input" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="5" aria-label="Time in 24-hour form">
+  <div class="row2 wrapact" id="tz-actions"></div>
+</div>
+
 <!-- REFERENCE -->
 <div class="card hidden" id="ref-view">
   <h2>Reference sheet</h2>
@@ -858,11 +918,11 @@ input,textarea,select{font-size:16px}
 
   var MODES = { m: { name: 'Multiplication', max: 24 }, s: { name: 'Squares', max: 100 }, c: { name: 'Cubes', max: 30 }, l: { name: 'Letters', max: 26 }, x: { name: 'All topics' } };
   var DEF = {   // Test settings only. Learn has no settings.
-    m: { amin: 13, amax: 24, bmin: 1, bmax: 24, timer: 6, count: 20, weak: false, skipEasy: false },
-    s: { pmin: 1, pmax: 100, timer: 8, count: 15, weak: false },
-    c: { pmin: 1, pmax: 30, timer: 12, count: 15, weak: false },
-    l: { pmin: 1, pmax: 26, timer: 6, count: 26, weak: false },
-    x: { timer: 4, count: 30, weak: false }
+    m: { amin: 13, amax: 24, bmin: 1, bmax: 24, timer: 6, count: 20, weak: false, confirm: false, skipEasy: false },
+    s: { pmin: 1, pmax: 100, timer: 8, count: 15, weak: false, confirm: false },
+    c: { pmin: 1, pmax: 30, timer: 12, count: 15, weak: false, confirm: false },
+    l: { pmin: 1, pmax: 26, timer: 6, count: 26, weak: false, confirm: false },
+    x: { timer: 4, count: 30, weak: false, confirm: false }
   };
   // New facts per day (adapts to how you are doing, inside these limits).
   var QUOTA = { m: { def: 12, min: 6, max: 18 }, s: { def: 7, min: 4, max: 10 }, c: { def: 4, min: 2, max: 6 }, l: { def: 6, min: 3, max: 9 } };
@@ -940,7 +1000,7 @@ input,textarea,select{font-size:16px}
   var LS = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   };
-  function newStore() { return { v: 3, facts: {}, history: [], best: {}, settings: {}, days: {}, intro: {}, introKeys: {}, cap: {}, extra: { cards: [], count: [], exams: [], sprint: [], ana: [], g24: [], add: [], cd: [], rom: [], nim: [], gl: [], mem: [], dht: [], pi: { known: 0, best: 0 } }, ms: {}, epoch: 0, snap: null, updated: 0 }; }
+  function newStore() { return { v: 3, facts: {}, history: [], best: {}, settings: {}, days: {}, intro: {}, introKeys: {}, cap: {}, extra: { cards: [], count: [], exams: [], sprint: [], ana: [], g24: [], add: [], cd: [], rom: [], nim: [], gl: [], mem: [], dht: [], tz: [], dg: [], pi: { known: 0, best: 0 } }, ms: {}, epoch: 0, snap: null, updated: 0 }; }
   function validStore(s) { return !!s && s.v === 3 && s.facts && typeof s.facts === 'object'; }
   function fixStore(s) {
     s.history = s.history || []; s.best = s.best || {}; s.settings = s.settings || {}; s.days = s.days || {};
@@ -959,7 +1019,7 @@ input,textarea,select{font-size:16px}
       if (fr.st === 'review' && fr.S <= 0) fr.S = 1;
     }
     s.extra = s.extra || {}; s.extra.cards = s.extra.cards || []; s.extra.count = s.extra.count || []; s.extra.exams = s.extra.exams || []; s.extra.sprint = s.extra.sprint || [];
-    ['ana', 'g24', 'add', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht'].forEach(function (g) { s.extra[g] = s.extra[g] || []; });
+    ['ana', 'g24', 'add', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht', 'tz', 'dg'].forEach(function (g) { s.extra[g] = s.extra[g] || []; });
     s.extra.pi = s.extra.pi || {}; s.extra.pi.known = s.extra.pi.known || 0; s.extra.pi.best = s.extra.pi.best || 0;
     return s;
   }
@@ -1022,7 +1082,7 @@ input,textarea,select{font-size:16px}
     [a.cap, b.cap].forEach(function (src) {
       for (d in (src || {})) { out.cap[d] = out.cap[d] || {}; for (m in src[d]) out.cap[d][m] = Math.max(out.cap[d][m] || 0, src[d][m]); }
     });
-    ['cards', 'count', 'exams', 'sprint', 'ana', 'g24', 'add', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht'].forEach(function (nm) {
+    ['cards', 'count', 'exams', 'sprint', 'ana', 'g24', 'add', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht', 'tz', 'dg'].forEach(function (nm) {
       var sn = {}, lst = [];
       ((a.extra || {})[nm] || []).concat(((b.extra || {})[nm]) || []).forEach(function (h) { if (!sn[h.t]) { sn[h.t] = 1; lst.push(h); } });
       lst.sort(function (p, q) { return p.t - q.t; });
@@ -1368,6 +1428,15 @@ input,textarea,select{font-size:16px}
       });
       return bestK;
     }
+    function aheadPick(arr) {   // practise ahead: cover every learned fact once before repeating, weakest more likely first
+      var seen = session.aheadSeen = session.aheadSeen || {}, fr = arr.filter(function (k) { return !seen[k]; });
+      if (!fr.length) { seen = session.aheadSeen = {}; fr = arr.slice(); }
+      var c = fr.filter(function (k) { return recent.indexOf(k) < 0; }); if (!c.length) c = fr;
+      var pf = c.filter(function (k) { return family(k) !== lastFam; }); if (pf.length) c = pf;
+      var w = c.map(function (k) { var r = facts[k]; return 0.2 + Math.max(0, 1 - retrievability((now - r.last) / DAY, r.S)); }), tot = w.reduce(function (p, q) { return p + q; }, 0), x = Math.random() * tot, i;
+      for (i = 0; i < c.length; i++) { x -= w[i]; if (x <= 0) break; }
+      var k = c[Math.min(i, c.length - 1)]; seen[k] = 1; return k;
+    }
     function mk(k) {
       var r = facts[k];
       if (r && r.st === 'review' && r.lapses >= 4) { var t = buildFact(k); t.intro = true; t.leech = true; return t; }
@@ -1389,7 +1458,7 @@ input,textarea,select{font-size:16px}
     }
     var lp = learn.filter(function (k) { return k !== last; });
     if (lp.length) return mk(byPending(lp));
-    if (session.ahead && ahead.length) return buildFact(lowestR(ahead), Math.random() < 0.5);
+    if (session.ahead && ahead.length) return buildFact(aheadPick(ahead), Math.random() < 0.5);
     return null;
   }
   // Mixed speed check: everything you have learned, slower facts a little more likely, weak spots more often still.
@@ -1494,7 +1563,9 @@ input,textarea,select{font-size:16px}
   function startLearn(modes, forceAhead) {
     curMode = modes.length > 1 ? 'x' : modes[0];
     var ov = overview(modes), ahead = !!forceAhead || (ov.due + ov.learn + ov.newLeft === 0);
-    cfg = { timer: LEARN_TIMER[curMode], count: ahead ? AHEAD_CAP : SESSION_CAP, weak: false };
+    var aheadN = 0;
+    if (ahead) { var nowT = Date.now(); modes.forEach(function (m) { learnKeys(m).forEach(function (k) { var r = facts[k]; if (r && r.st === 'review' && r.due > nowT) aheadN++; }); }); }
+    cfg = { timer: LEARN_TIMER[curMode], count: ahead ? Math.max(AHEAD_CAP, Math.min(40, aheadN)) : SESSION_CAP, weak: false };   // long enough to touch every learned fact once (up to 40)
     startSession({ kind: 'learn', modes: modes, ahead: ahead });
   }
   function startRecap() {
@@ -1724,6 +1795,12 @@ input,textarea,select{font-size:16px}
     }
   }
 
+  // Bars glide between updates instead of stepping; a refill (new question) jumps straight back.
+  function setBar(el, pct, col, ms) {
+    var up = el._p !== undefined && pct > el._p + 0.5;
+    el.style.transition = up ? 'none' : 'width ' + ms + 'ms linear';
+    el.style.width = pct + '%'; if (col) el.style.background = col; el._p = pct;
+  }
   // ---------- clock ----------
   function startClock(ms) { remaining = ms; deadline = performance.now() + ms; runClock(); }
   function runClock() { clearInterval(clock); tick(); clock = setInterval(tick, 50); }
@@ -1737,8 +1814,7 @@ input,textarea,select{font-size:16px}
     }
     $('timer').textContent = (rem / 1000).toFixed(1) + 's';
     var pct = rem / lim * 100;
-    $('time-bar').style.width = pct + '%';
-    $('time-bar').style.background = pct < 30 ? '#da3637' : (pct < 55 ? '#d29922' : 'var(--accent)');
+    setBar($('time-bar'), pct, pct < 30 ? '#da3637' : (pct < 55 ? '#d29922' : 'var(--accent)'), 60);
     $('timer').style.color = pct < 30 ? '#ff7b72' : (pct < 55 ? '#e3b341' : 'var(--text-muted)');
   }
   function elapsed() { var lim = cur.lim; return Math.max(0, Math.min(lim, lim - (deadline - performance.now()))); }
@@ -1765,6 +1841,7 @@ input,textarea,select{font-size:16px}
   }
   function autoCheck() {
     if (!cur || inputArea.value === '') return;
+    if (state === 'running' && session && session.kind === 'test' && cfg && cfg.confirm) return;   // confirm-with-Enter tests accept nothing by themselves
     var v = inputArea.value, j = judge(v);
     if (j === 'ok') {
       if (state === 'running') resolve(true, elapsed(), false);
@@ -2686,7 +2763,7 @@ input,textarea,select{font-size:16px}
     if (pq) { pct = Math.max(0, 100 - ex.qMs / pq * 100); if (pct < 30) col = '#da3637'; else if (pct < 55) col = '#d29922'; }
     else if (lim) pct = Math.max(0, 100 - ex.active / lim * 100);
     else pct = ex.total ? 100 - ex.i / ex.total * 100 : 100;
-    $('ex-bar').style.width = pct + '%'; $('ex-bar').style.background = col;
+    setBar($('ex-bar'), pct, col, 110);
   }
   function exPause() {
     if (!ex || ex.paused || !ex.cur) return;
@@ -3214,8 +3291,7 @@ input,textarea,select{font-size:16px}
     if (gm.game === 'add') c = gm.phase === 'show' ? (gm.shownN + '/' + gm.cfg.n) : '';
     $('gm-clock').textContent = c || '--';
     var pct = gm.limit && gm.live ? Math.max(0, 100 - gm.qMs / gm.limit * 100) : 100;
-    $('gm-bar').style.width = pct + '%';
-    $('gm-bar').style.background = pct < 25 ? '#da3637' : (pct < 50 ? '#d29922' : 'var(--accent)');
+    setBar($('gm-bar'), pct, pct < 25 ? '#da3637' : (pct < 50 ? '#d29922' : 'var(--accent)'), 110);
   }
   function gmTick() {
     if (!gm) { clearInterval(gmTimer); return; }
@@ -3465,7 +3541,7 @@ input,textarea,select{font-size:16px}
     var tok = gm.tok, step = 3;
     (function ready() {
       if (!gm || gm.tok !== tok) return;
-      if (step > 0) { gmStage.innerHTML = '<div class="gm-big">' + step + '</div>'; step--; setTimeout(ready, 700); return; }
+      if (step > 0) { gmStage.innerHTML = '<div class="gm-ready"><small>Get ready · don\'t add this</small><b>' + step + '</b></div>'; step--; setTimeout(ready, 700); return; }
       gm.phase = 'show'; show(0);
     })();
     function show(i) {
@@ -3522,7 +3598,7 @@ input,textarea,select{font-size:16px}
     return 'median ' + fmtS(recent) + (Math.abs(d) < 3 ? ' (steady)' : (d < 0 ? ' <i class="up">' + Math.round(-d) + '% faster</i>' : ' <i class="down">' + Math.round(d) + '% slower</i>'));
   }
   function hubStats(game) {
-    if (game === 'nim') return nimStats(); if (game === 'gl') return glStats(); if (game === 'mem') return memStats(); if (game === 'dht') return dhtStats();
+    if (game === 'nim') return nimStats(); if (game === 'gl') return glStats(); if (game === 'mem') return memStats(); if (game === 'dht') return dhtStats(); if (game === 'tz') return tzStats(); if (game === 'dg') return dgStats();
     var a = store.extra[game] || [], h = '';
     if (!a.length) return '<div class="empty-note">No rounds yet.</div>';
     if (game === 'ana') {
@@ -3563,7 +3639,7 @@ input,textarea,select{font-size:16px}
   }
   $('gm-hub-body').addEventListener('click', function (e) {
     var b = e.target, g = b && b.getAttribute ? b.getAttribute('data-play') : null;
-    if (g === 'sprint') openSprintSetup(); else if (g === 'nim') openNimSetup(); else if (g === 'gl') openGlSetup(); else if (g === 'mem') openMemSetup(); else if (g === 'dht') openDhtSetup(); else if (g) openGmSetup(g);
+    if (g === 'sprint') openSprintSetup(); else if (g === 'nim') openNimSetup(); else if (g === 'gl') openGlSetup(); else if (g === 'mem') openMemSetup(); else if (g === 'dht') openDhtSetup(); else if (g === 'tz') openTzSetup(); else if (g === 'dg') openDgSetup(); else if (g) openGmSetup(g);
   });
   $('games-open').addEventListener('click', openGamesHub);
   $('gm-hub-back').addEventListener('click', openExtras);
@@ -4071,6 +4147,274 @@ input,textarea,select{font-size:16px}
     return h;
   }
 
+  // ---------------- TIME ZONES ----------------
+  GM_NAMES.tz = 'Time zones';
+  GM_DEF.tz = { lv: 0 };
+  GM_DESC.tz = 'What time is it in Tokyo if it is 14:30 in London? Easy, Medium and Hard (with real daylight saving), plus a review of your past mistakes.';
+  // name, IANA zone, standard offset in minutes, tier (e = easy, m = adds half/quarter-hour zones, h = hard only)
+  var TZ = [
+    ['London', 'Europe/London', 0, 'e'], ['Paris', 'Europe/Paris', 60, 'e'], ['Lagos', 'Africa/Lagos', 60, 'e'], ['Athens', 'Europe/Athens', 120, 'e'], ['Johannesburg', 'Africa/Johannesburg', 120, 'e'],
+    ['Moscow', 'Europe/Moscow', 180, 'e'], ['Dubai', 'Asia/Dubai', 240, 'e'], ['Karachi', 'Asia/Karachi', 300, 'e'], ['Dhaka', 'Asia/Dhaka', 360, 'e'], ['Bangkok', 'Asia/Bangkok', 420, 'e'],
+    ['Singapore', 'Asia/Singapore', 480, 'e'], ['Tokyo', 'Asia/Tokyo', 540, 'e'], ['Sydney', 'Australia/Sydney', 600, 'e'], ['Auckland', 'Pacific/Auckland', 720, 'e'],
+    ['New York', 'America/New_York', -300, 'e'], ['Chicago', 'America/Chicago', -360, 'e'], ['Denver', 'America/Denver', -420, 'e'], ['Los Angeles', 'America/Los_Angeles', -480, 'e'],
+    ['Honolulu', 'Pacific/Honolulu', -600, 'e'], ['São Paulo', 'America/Sao_Paulo', -180, 'e'],
+    ['Delhi', 'Asia/Kolkata', 330, 'm'], ['Kathmandu', 'Asia/Kathmandu', 345, 'm'], ['Tehran', 'Asia/Tehran', 210, 'm'], ['Kabul', 'Asia/Kabul', 270, 'm'], ['Yangon', 'Asia/Yangon', 390, 'm'],
+    ['Adelaide', 'Australia/Adelaide', 570, 'm'], ['Darwin', 'Australia/Darwin', 570, 'm'], ['St John’s', 'America/St_Johns', -210, 'm'], ['Caracas', 'America/Caracas', -240, 'm'],
+    ['Chatham Islands', 'Pacific/Chatham', 765, 'h'], ['Eucla', 'Australia/Eucla', 525, 'h'], ['Lord Howe Island', 'Australia/Lord_Howe', 630, 'h'], ['Nuku’alofa', 'Pacific/Tongatapu', 780, 'h'],
+    ['Kiritimati', 'Pacific/Kiritimati', 840, 'h'], ['Pago Pago', 'Pacific/Pago_Pago', -660, 'h'], ['Anchorage', 'America/Anchorage', -540, 'h'], ['Halifax', 'America/Halifax', -240, 'h'], ['Santiago', 'America/Santiago', -240, 'h']
+  ];
+  var TZ_LV = ['Easy', 'Medium', 'Hard'], TZ_MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var tzCfg = null, tz = null;
+  var tStage = $('tz-stage'), tMsg = $('tz-msg'), tIn = $('tz-input'), tActs = $('tz-actions'), tDays = $('tz-days');
+  function tzPool(lv) { return TZ.filter(function (c) { return lv >= 2 || c[3] === 'e' || (lv === 1 && c[3] === 'm'); }); }
+  function tzOffsetAt(c, y, mo, d) {   // real UTC offset (minutes) of a city on a date, from the browser's time zone database
+    try {
+      var dt = new Date(Date.UTC(y, mo, d, 12, 0, 0)), p = new Intl.DateTimeFormat('en-US', { timeZone: c[1], hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(dt), o = {};
+      p.forEach(function (x) { o[x.type] = +x.value; });
+      return Math.round((Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second) - dt.getTime()) / 60000);
+    } catch (e) { return c[2]; }
+  }
+  function tzFmtOff(m) { var s = m < 0 ? '−' : '+', a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return 'UTC' + s + h + (r ? ':' + (r < 10 ? '0' : '') + r : ''); }
+  function tzFmtDiff(m) { var a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return h + ' h' + (r ? ' ' + r + ' min' : ''); }
+  function tzHM(min) { var h = Math.floor(min / 60), m = min % 60; return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
+  function tzGen(lv, fixFrom, fixTo) {
+    var pool = tzPool(lv), g, f, t, fo, to, base, abs, day, tm, date = null, step = lv === 0 ? 60 : (lv === 1 ? 30 : 5);
+    for (g = 0; g < 400; g++) {
+      f = fixFrom || pick(pool); t = fixTo || pick(pool); if (f === t) continue;
+      if (lv >= 2) {
+        var mo = rand(12), d = 12 + rand(11), y = new Date().getFullYear(); date = { mo: mo, d: d };
+        fo = tzOffsetAt(f, y, mo, d); to = tzOffsetAt(t, y, mo, d);
+      } else { fo = f[2]; to = t[2]; }
+      if (fo === to) continue;
+      base = rand(1440 / step) * step; abs = base + (to - fo); day = Math.floor(abs / 1440); tm = ((abs % 1440) + 1440) % 1440;
+      if (lv === 0 && day !== 0) continue;
+      if (Math.abs(day) > 1) continue;
+      return { lv: lv, f: f, t: t, fo: fo, to: to, base: base, tm: tm, day: day, date: date };
+    }
+    return null;
+  }
+  function tzUnresolved() {   // pairs you missed that you have not yet got right twice since
+    var need = {}, meta = {};
+    (store.extra.tz || []).forEach(function (x) {
+      var k = x.lv + '|' + x.f + '|' + x.t; meta[k] = x;
+      if (!x.ok) need[k] = 2; else if (need[k] > 0) need[k]--;
+    });
+    return Object.keys(need).filter(function (k) { return need[k] > 0; }).map(function (k) { return meta[k]; });
+  }
+  function openTzSetup() { tzCfg = gmSettings('tz'); tzSetupRender(); showView('tz-setup-view'); }
+  function tzSetupRender() {
+    var c = tzCfg, un = tzUnresolved().length, d = ['Whole-hour differences on standard time, ~20 big cities, always the same day.', 'Half-hour and quarter-hour zones (India, Nepal, Iran), times like 09:30, and answers that cross midnight.', 'A date is given (e.g. 15 July) and real daylight saving applies, plus very odd zones such as Chatham Islands (+12:45 / +13:45) and Lord Howe (+10:30 / +11).', un ? un + ' pair' + (un === 1 ? '' : 's') + ' you missed come back until you get them right twice.' : 'Nothing to review yet. Missed questions will show up here.'];
+    var h = '<div class="control-block"><div class="block-header">Level</div>' + tabsHTML('lv', [0, 1, 2, 3], ['Easy', 'Medium', 'Hard', 'Review mistakes' + (un ? ' (' + un + ')' : '')], c.lv) + '<div class="fine" style="margin:10px 0 0;text-align:left">' + d[c.lv] + '</div></div>';
+    h += '<div class="fine">Tip: type <b>+</b> for next day or <b>&minus;</b> for day before, then the time. Enter checks, Enter again moves on.</div><h3>Your results</h3><div class="stats-mini">' + tzStats() + '</div>';
+    $('tz-setup-body').innerHTML = h;
+  }
+  $('tz-setup-body').addEventListener('click', function (e) {
+    var b = e.target; while (b && b.getAttribute && !b.getAttribute('data-set') && b.parentNode && b.id !== 'tz-setup-body') b = b.parentNode;
+    var k = b && b.getAttribute ? b.getAttribute('data-set') : null; if (!k) return;
+    tzCfg[k] = +b.getAttribute('data-val'); tzSetupRender();
+  });
+  $('tz-setup-back').addEventListener('click', openGamesHub);
+  $('tz-start').addEventListener('click', function () {
+    var c = tzCfg; c.lv = nNum(c.lv, 0, 3, 0);
+    if (c.lv === 3 && !tzUnresolved().length) { var n = $('tz-setup-body'); if (!$('tz-none')) n.insertAdjacentHTML('afterbegin', '<div class="note warn" id="tz-none">Nothing to review yet. Play Easy, Medium or Hard first.</div>'); return; }
+    nSave('tz', c); tz = { lv: c.lv, tok: 0, phase: 'idle', n: 0, ok: 0, times: [], day: 0 };
+    showView('tz-view'); keepAwake(); kb(tIn); tzNext();
+  });
+  function tzNext() {
+    if (!tz) return;
+    var q = null, un;
+    if (tz.lv === 3) {
+      un = tzUnresolved(); if (!un.length) { tzFinishReview(); return; }
+      var m = pick(un), f = TZ.filter(function (c) { return c[0] === m.f; })[0], t = TZ.filter(function (c) { return c[0] === m.t; })[0];
+      q = f && t ? tzGen(m.lv, f, t) : null;
+    } else q = tzGen(tz.lv);
+    if (!q) q = tzGen(Math.min(2, tz.lv === 3 ? 0 : tz.lv));
+    q.review = tz.lv === 3; tz.q = q; tz.phase = 'ask'; tz.day = 0; tz.t0 = performance.now();
+    var when = q.date ? 'On <b>' + q.date.d + ' ' + TZ_MON[q.date.mo] + '</b>, it' : 'It';
+    tStage.innerHTML = '<div class="tz-q">' + when + ' is</div><div class="tz-time">' + tzHM(q.base) + '</div><div class="tz-q">in</div><div class="tz-city">' + q.f[0] + '</div><div class="tz-q">What time is it in <b>' + q.t[0] + '</b>?</div>' + (q.lv < 2 ? '<div class="tz-q" style="font-size:11px;opacity:.7">standard time, ignore daylight saving</div>' : '');
+    tDays.classList.toggle('hidden', q.lv === 0); tzDayUI();
+    tMsg.textContent = ''; tIn.value = ''; tIn.placeholder = 'hh:mm'; kb(tIn);
+    tActs.innerHTML = '<button class="primary-btn" data-ta="check">Check (Enter)</button>';
+    tzHeader();
+  }
+  function tzDayUI() { tDays.querySelectorAll('[data-tzd]').forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-tzd') === tz.day); }); }
+  tDays.addEventListener('click', function (e) { var b = e.target; if (!tz || tz.phase !== 'ask' || !b.getAttribute) return; var v = b.getAttribute('data-tzd'); if (v === null) return; tz.day = +v; tzDayUI(); kb(tIn); });
+  function tzHeader() {
+    var md = tz.times.length ? median(tz.times) : 0;
+    $('tz-info').textContent = tz.lv === 3 ? 'Review' : TZ_LV[tz.lv];
+    $('tz-score').textContent = tz.n ? tz.ok + '/' + tz.n + (md ? ' · ' + fmtS(md) : '') : '--';
+  }
+  function tzParse(v) {
+    var s = v.replace(/[^0-9]/g, ''); if (s.length < 3 || s.length > 4) return -1;
+    var m = +s.slice(-2), h = +s.slice(0, s.length - 2); return (h > 23 || m > 59) ? -1 : h * 60 + m;
+  }
+  function tzCheck() {
+    if (!tz || tz.phase !== 'ask') return;
+    var v = tIn.value, mins = tzParse(v), q = tz.q;
+    if (mins < 0) { tMsg.innerHTML = 'Type the time like <b>1430</b> or <b>14:30</b>.'; return; }
+    var ms = Math.round(performance.now() - tz.t0), ok = mins === q.tm && tz.day === q.day, tok = ++tz.tok;
+    tz.phase = 'result'; tz.n++; if (ok) { tz.ok++; tz.times.push(ms); }
+    gmRecord('tz', { lv: q.lv, f: q.f[0], t: q.t[0], ok: ok ? 1 : 0, ms: ms });
+    var diff = q.to - q.fo, dayTxt = q.day === 1 ? ' (next day)' : (q.day === -1 ? ' (day before)' : '');
+    var why = q.t[0] + ' (' + tzFmtOff(q.to) + ') is ' + tzFmtDiff(diff) + (diff > 0 ? ' ahead of ' : ' behind ') + q.f[0] + ' (' + tzFmtOff(q.fo) + '): ' + tzHM(q.base) + (diff > 0 ? ' + ' : ' − ') + tzFmtDiff(diff) + ' = <b>' + tzHM(q.tm) + dayTxt + '</b>';
+    tMsg.innerHTML = (ok ? '<b style="color:#56d364">✓ Correct</b> · ' + fmtS(ms) + '<br>' : '<b style="color:#ff7b72">Not quite</b> · you said ' + tzHM(mins) + (q.lv ? (tz.day === 1 ? ' (next day)' : tz.day === -1 ? ' (day before)' : ' (same day)') : '') + '<br>') + '<span style="font-size:12px">' + why + '</span>';
+    tIn.value = ''; tIn.placeholder = 'Enter = next'; tzHeader();
+    if (ok && !q.date) { tActs.innerHTML = '<button class="primary-btn" data-ta="next">Next (Enter)</button>'; }
+    else tActs.innerHTML = '<button class="primary-btn" data-ta="next">Next (Enter)</button>';
+  }
+  function tzFinishReview() {
+    tz.phase = 'result'; tStage.innerHTML = '<div class="tz-city">All caught up 🎉</div><div class="tz-q">Nothing left to review.</div>'; tDays.classList.add('hidden'); tMsg.textContent = ''; tActs.innerHTML = '<button class="primary-btn" data-ta="end">Back</button>'; tIn.placeholder = '';
+  }
+  tActs.addEventListener('click', function (e) {
+    var b = e.target, a = b && b.getAttribute ? b.getAttribute('data-ta') : null; if (!a || !tz) return;
+    if (a === 'check') tzCheck(); else if (a === 'next') tzNext(); else if (a === 'end') { tzStop(); openTzSetup(); }
+  });
+  tIn.addEventListener('input', function () {
+    if (!tz || tz.phase !== 'ask') { tIn.value = ''; return; }
+    var v = tIn.value;
+    if (/\+/.test(v) && tz.q.lv > 0) { tz.day = 1; tzDayUI(); } else if (/[-−]/.test(v) && tz.q.lv > 0) { tz.day = -1; tzDayUI(); }
+    v = v.replace(/[^0-9:]/g, ''); tIn.value = v;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.repeat || curView !== 'tz-view' || !tz) return;
+    e.preventDefault();
+    if (tz.phase === 'ask') tzCheck(); else if (tz.phase === 'result') { var b = tActs.querySelector('[data-ta="end"]'); if (b) b.click(); else tzNext(); }
+  });
+  function tzStop() { if (tz) tz.tok++; tz = null; letSleep(); }
+  $('tz-end').addEventListener('click', function () { tzStop(); openTzSetup(); });
+  function tzStats() {
+    var a = store.extra.tz || [], h = '';
+    if (!a.length) return '<div class="empty-note">No answers yet.</div>';
+    TZ_LV.forEach(function (nm, lv) {
+      var r = a.filter(function (x) { return x.lv === lv; }); if (!r.length) return;
+      var okr = r.filter(function (x) { return x.ok; }), ts = okr.map(function (x) { return x.ms; });
+      h += '<div class="st-row"><b>' + nm + '</b><span>' + Math.round(okr.length / r.length * 100) + '% right · ' + r.length + ' answers' + (ts.length ? ' · median ' + fmtS(median(ts)) : '') + '</span>' + (ts.length >= 6 ? '<span class="tr">' + trendText(ts) + '</span>' + spark(ts.slice(-30)) : '') + '</div>';
+    });
+    var miss = {}; a.forEach(function (x) { if (!x.ok) { miss[x.t] = (miss[x.t] || 0) + 1; } });
+    var top = Object.keys(miss).sort(function (p, q) { return miss[q] - miss[p]; }).slice(0, 4);
+    if (top.length) h += '<div class="st-row"><b>Trickiest destinations</b><span>' + top.map(function (c) { return c + ' (' + miss[c] + ')'; }).join(' · ') + '</span></div>';
+    return h;
+  }
+
+  // ---------------- DAYS BETWEEN DATES ----------------
+  GM_NAMES.dg = 'Days between dates';
+  GM_DEF.dg = { lv: 0 };
+  GM_DESC.dg = 'Two dates appear and you type how many days are between them. Four levels, from the same month up to dates years apart.';
+  var DG_LV = ['Easy', 'Medium', 'Hard', 'Expert'], DG_MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var dgCfg = null, dg = null;
+  var dStage = $('dg-stage'), dMsg = $('dg-msg'), dIn = $('dg-input'), dActs = $('dg-actions');
+  function dgLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function dgDim(y, m) { return [31, dgLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m]; }
+  function dgMs(o) { return Date.UTC(o.y, o.m, o.d); }
+  function dgFromMs(ms) { var t = new Date(ms); return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() }; }
+  function dgFmt(o) { return o.d + ' ' + DG_MON[o.m] + ' ' + o.y; }
+  function dgGap(a, b) { return Math.round((dgMs(b) - dgMs(a)) / 86400000); }
+  function dgGen(lv) {
+    var y, m, d, a, b, gap, g;
+    for (g = 0; g < 200; g++) {
+      if (lv === 0) {          // same month, up to about four weeks apart
+        y = 2020 + rand(11); m = rand(12); d = 1 + rand(dgDim(y, m) - 2);
+        var e = d + 1 + rand(Math.min(27, dgDim(y, m) - d));
+        a = { y: y, m: m, d: d }; b = { y: y, m: m, d: e };
+      } else if (lv === 1) {   // same year, a few weeks to a few months apart
+        y = 2020 + rand(11); a = dgFromMs(Date.UTC(y, 0, 1) + rand(dgLeap(y) ? 240 : 239) * 86400000);
+        b = dgFromMs(dgMs(a) + (28 + rand(90)) * 86400000);
+        if (b.y !== y || a.m === b.m) continue;
+      } else if (lv === 2) {   // up to two years, crossing a year end
+        y = 2019 + rand(13); a = dgFromMs(Date.UTC(y, 0, 1) + rand(365) * 86400000);
+        b = dgFromMs(dgMs(a) + (100 + rand(630)) * 86400000);
+        if (b.y === a.y) continue;
+      } else {                 // two to fifteen years apart, leap years included
+        y = 2005 + rand(15); a = dgFromMs(Date.UTC(y, 0, 1) + rand(365) * 86400000);
+        b = dgFromMs(dgMs(a) + (730 + rand(4750)) * 86400000);
+      }
+      gap = dgGap(a, b);
+      if (gap < 2) continue;
+      if (lv >= 2 && Math.random() < 0.5) return { a: b, b: a, gap: gap, lv: lv, first: a, last: b };
+      return { a: a, b: b, gap: gap, lv: lv, first: a, last: b };
+    }
+    return { a: { y: 2026, m: 2, d: 1 }, b: { y: 2026, m: 2, d: 20 }, gap: 19, lv: 0, first: { y: 2026, m: 2, d: 1 }, last: { y: 2026, m: 2, d: 20 } };
+  }
+  function dgWhy(q) {     // the working, from the earlier date to the later one
+    var a = q.first, b = q.last, gap = q.gap;
+    if (a.y === b.y && a.m === b.m) return b.d + ' − ' + a.d + ' = <b>' + gap + '</b>';
+    if (gap <= 400) {
+      var parts = [(dgDim(a.y, a.m) - a.d) + ' left in ' + DG_MON[a.m]], y = a.y, m = a.m, tot = dgDim(a.y, a.m) - a.d;
+      for (;;) { m++; if (m > 11) { m = 0; y++; } if (y === b.y && m === b.m) break; parts.push(dgDim(y, m) + ' for ' + DG_MON[m]); tot += dgDim(y, m); }
+      parts.push(b.d + ' into ' + DG_MON[b.m]); tot += b.d;
+      return parts.join(' + ') + ' = <b>' + tot + '</b>';
+    }
+    var k = b.y - a.y; while (k > 0 && dgMs({ y: a.y + k, m: a.m, d: Math.min(a.d, dgDim(a.y + k, a.m)) }) > dgMs(b)) k--;
+    var mid = { y: a.y + k, m: a.m, d: Math.min(a.d, dgDim(a.y + k, a.m)) }, yd = dgGap(a, mid), rest = dgGap(mid, b), leaps = 0, yy;
+    for (yy = a.y; yy < a.y + k; yy++) if (dgLeap(yy) && ((yy > a.y) || a.m < 2)) leaps++; else if (dgLeap(yy + 1) && yy === a.y && a.m >= 2) leaps++;
+    return k + ' whole year' + (k === 1 ? '' : 's') + ' (' + k + ' × 365 + leap days = ' + yd + ') + ' + rest + ' more days = <b>' + gap + '</b>';
+  }
+  function openDgSetup() { dgCfg = gmSettings('dg'); dgSetupRender(); showView('dg-setup-view'); }
+  function dgSetupRender() {
+    var c = dgCfg, d = ['Both dates in the same month, up to about four weeks apart.', 'Same year, different months: a few weeks up to about four months apart.', 'Up to two years apart, always across a new year, and the earlier date may come second.', 'Two to fifteen years apart, so leap days matter. The earlier date may come second.'];
+    var h = '<div class="control-block"><div class="block-header">Level</div>' + tabsHTML('lv', [0, 1, 2, 3], DG_LV, c.lv) + '<div class="fine" style="margin:10px 0 0;text-align:left">' + d[c.lv] + '</div></div><h3>Your results</h3><div class="stats-mini">' + dgStats() + '</div>';
+    $('dg-setup-body').innerHTML = h;
+  }
+  $('dg-setup-body').addEventListener('click', function (e) {
+    var b = e.target; while (b && b.getAttribute && !b.getAttribute('data-set') && b.parentNode && b.id !== 'dg-setup-body') b = b.parentNode;
+    var k = b && b.getAttribute ? b.getAttribute('data-set') : null; if (!k) return;
+    dgCfg[k] = +b.getAttribute('data-val'); dgSetupRender();
+  });
+  $('dg-setup-back').addEventListener('click', openGamesHub);
+  $('dg-start').addEventListener('click', function () {
+    var c = dgCfg; c.lv = nNum(c.lv, 0, 3, 0); nSave('dg', c);
+    dg = { lv: c.lv, phase: 'idle', n: 0, ok: 0, times: [] };
+    showView('dg-view'); keepAwake(); kb(dIn); dgNext();
+  });
+  function dgNext() {
+    if (!dg) return;
+    var q = dgGen(dg.lv); dg.q = q; dg.phase = 'ask'; dg.t0 = performance.now();
+    dStage.innerHTML = '<div class="dg-date">' + dgFmt(q.a) + '</div><div class="dg-and">and</div><div class="dg-date">' + dgFmt(q.b) + '</div><div class="dg-q">How many days between them?</div>';
+    dMsg.textContent = ''; dIn.value = ''; dIn.placeholder = 'days'; kb(dIn);
+    dActs.innerHTML = '<button class="primary-btn" data-da="check">Check (Enter)</button>';
+    dgHeader();
+  }
+  function dgHeader() {
+    var md = dg.times.length ? median(dg.times) : 0;
+    $('dg-info').textContent = DG_LV[dg.lv];
+    $('dg-score').textContent = dg.n ? dg.ok + '/' + dg.n + (md ? ' · ' + fmtS(md) : '') : '--';
+  }
+  function dgCheck() {
+    if (!dg || dg.phase !== 'ask') return;
+    var v = dIn.value.replace(/[^0-9]/g, ''); if (v === '') { dMsg.textContent = 'Type the number of days.'; return; }
+    var q = dg.q, n = +v, ms = Math.round(performance.now() - dg.t0), ok = n === q.gap;
+    dg.phase = 'result'; dg.n++; if (ok) { dg.ok++; dg.times.push(ms); }
+    gmRecord('dg', { lv: q.lv, gap: q.gap, ok: ok ? 1 : 0, ms: ms, got: n });
+    dMsg.innerHTML = (ok ? '<b style="color:#56d364">✓ Correct</b> · ' + fmtS(ms) : '<b style="color:#ff7b72">Not quite</b> · you said ' + n + ', the answer is <b>' + q.gap + '</b>') + '<br><span style="font-size:12px">' + dgFmt(q.first) + ' → ' + dgFmt(q.last) + ': ' + dgWhy(q) + '</span>';
+    dIn.value = ''; dIn.placeholder = 'Enter = next'; dgHeader();
+    dActs.innerHTML = '<button class="primary-btn" data-da="next">Next (Enter)</button>';
+  }
+  dActs.addEventListener('click', function (e) {
+    var b = e.target, a = b && b.getAttribute ? b.getAttribute('data-da') : null; if (!a || !dg) return;
+    if (a === 'check') dgCheck(); else if (a === 'next') dgNext();
+  });
+  dIn.addEventListener('input', function () {
+    if (!dg || dg.phase !== 'ask') { dIn.value = ''; return; }
+    dIn.value = dIn.value.replace(/[^0-9]/g, '');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.repeat || curView !== 'dg-view' || !dg) return;
+    e.preventDefault();
+    if (dg.phase === 'ask') dgCheck(); else if (dg.phase === 'result') dgNext();
+  });
+  function dgStop() { dg = null; letSleep(); }
+  $('dg-end').addEventListener('click', function () { dgStop(); openDgSetup(); });
+  function dgStats() {
+    var a = store.extra.dg || [], h = '';
+    if (!a.length) return '<div class="empty-note">No answers yet.</div>';
+    DG_LV.forEach(function (nm, lv) {
+      var r = a.filter(function (x) { return x.lv === lv; }); if (!r.length) return;
+      var okr = r.filter(function (x) { return x.ok; }), ts = okr.map(function (x) { return x.ms; });
+      h += '<div class="st-row"><b>' + nm + '</b><span>' + Math.round(okr.length / r.length * 100) + '% right · ' + r.length + ' answers' + (ts.length ? ' · median ' + fmtS(median(ts)) : '') + '</span>' + (ts.length >= 6 ? '<span class="tr">' + trendText(ts) + '</span>' + spark(ts.slice(-30)) : '') + '</div>';
+    });
+    return h;
+  }
+
   // ---------------- GLANCE COUNT ----------------
   var GL_LV = [['Warm-up', 10, 25], ['Easy', 25, 40], ['Medium', 40, 70], ['Hard', 70, 110], ['Crowd', 110, 170], ['Stadium', 170, 260]];
   var GL_SCENES = {
@@ -4243,7 +4587,7 @@ input,textarea,select{font-size:16px}
   }
 
   // ---------- views ----------
-  var VIEWS = ['menu-view', 'setup-view', 'game-view', 'end-view', 'stats-view', 'extras-view', 'cards-setup-view', 'cards-view', 'cards-recall-view', 'pi-view', 'exam-setup-view', 'exam-view', 'exam-report-view', 'sprint-setup-view', 'ref-view', 'gm-hub-view', 'gm-setup-view', 'gm-play-view', 'nim-setup-view', 'nim-view', 'gl-setup-view', 'gl-view', 'mem-setup-view', 'mem-view', 'dht-setup-view', 'dht-view'];
+  var VIEWS = ['menu-view', 'setup-view', 'game-view', 'end-view', 'stats-view', 'extras-view', 'cards-setup-view', 'cards-view', 'cards-recall-view', 'pi-view', 'exam-setup-view', 'exam-view', 'exam-report-view', 'sprint-setup-view', 'ref-view', 'gm-hub-view', 'gm-setup-view', 'gm-play-view', 'nim-setup-view', 'nim-view', 'gl-setup-view', 'gl-view', 'mem-setup-view', 'mem-view', 'dht-setup-view', 'dht-view', 'tz-setup-view', 'tz-view', 'dg-setup-view', 'dg-view'];
   var curView = 'menu-view';
   function showView(id) {
     curView = id;
@@ -4291,7 +4635,7 @@ input,textarea,select{font-size:16px}
   }
   function readControls() {
     var tm = parseFloat($('timer-slider').value);
-    var o = { timer: isFinite(tm) ? Math.max(1.5, Math.min(30, tm)) : DEF[curMode].timer, count: readCount(), weak: $('weak-chk').checked };
+    var o = { timer: isFinite(tm) ? Math.max(1.5, Math.min(30, tm)) : DEF[curMode].timer, count: readCount(), weak: $('weak-chk').checked, confirm: $('confirm-chk').checked };
     if (curMode === 'm') o.skipEasy = $('easy-chk').checked;
     if (curMode === 'x') { /* no ranges: everything learned */ }
     else if (curMode === 'm') { o.amin = +duals.a.mn.value; o.amax = +duals.a.mx.value; o.bmin = +duals.b.mn.value; o.bmax = +duals.b.mx.value; }
@@ -4356,7 +4700,7 @@ input,textarea,select{font-size:16px}
   function persist() { if (applying) return; settings[curMode] = readControls(); save(); refreshSetupUI(); }
   function applyControls(o) {
     applying = true;
-    $('timer-slider').value = o.timer; setCount(o.count); $('weak-chk').checked = !!o.weak; $('easy-chk').checked = !!o.skipEasy;
+    $('timer-slider').value = o.timer; setCount(o.count); $('weak-chk').checked = !!o.weak; $('confirm-chk').checked = !!o.confirm; $('easy-chk').checked = !!o.skipEasy;
     if (curMode === 'x') { /* nothing to set */ }
     else if (curMode === 'm') {
       duals.a.mn.value = o.amin; duals.a.mx.value = o.amax; duals.b.mn.value = o.bmin; duals.b.mx.value = o.bmax;
@@ -4380,6 +4724,7 @@ input,textarea,select{font-size:16px}
   $('limit-num').addEventListener('change', function () { setCount(readCount()); persist(); });
   $('limit-num').addEventListener('focus', function () { try { this.select(); } catch (e) {} });
   $('weak-chk').addEventListener('change', persist);
+  $('confirm-chk').addEventListener('change', persist);
   $('easy-chk').addEventListener('change', persist);
 
   function openSetup(mode) {
