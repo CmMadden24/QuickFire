@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#0a0e14">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Quickfire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -222,7 +224,7 @@ input,textarea,select{font-size:16px}
 .ctab,.etab{flex:1;padding:8px;background:var(--bg-soft);border:1px solid var(--border);color:var(--text-muted);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
 .ctab.active,.etab.active{color:#fff;border-color:var(--accent)}
 .etab{min-width:0}
-.tabs.wrap{flex-wrap:wrap;margin:10px 0 0}.tabs.wrap .etab{flex:1 1 30%}
+.tabs.wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:10px 0 0}.tabs.wrap .etab{grid-column:span 4;flex:none}
 .control-block .tabs{margin:10px 0 0}
 .num-in{width:78px;background:var(--bg-main);border:1px solid var(--border);border-radius:8px;color:var(--accent);font:inherit;font-weight:700;text-align:right;padding:6px 8px}
 .link-btn.faint{color:var(--text-muted);font-weight:500;font-size:12px;opacity:.7;margin-top:2px}
@@ -357,10 +359,6 @@ input,textarea,select{font-size:16px}
 .mem-row{display:flex;flex-direction:column;gap:2px;align-items:center}.mem-row small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .mem-digits .bad{color:#ff7b72}.mem-digits .good{color:#56d364}
 .mem-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:90%}.mem-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15)}.mem-dots i.on{background:var(--accent)}
-.gm-ready{display:flex;flex-direction:column;align-items:center;gap:6px}
-.gm-ready small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff9b94}
-.gm-ready b{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;border:3px solid #ff6b63;background:rgba(255,107,99,.12);color:#ff6b63;font-size:54px;font-weight:800;animation:rdy .7s ease-out both}
-@keyframes rdy{from{transform:scale(1.25);opacity:.3}to{transform:scale(1);opacity:1}}
 .tz-stage{min-height:150px;gap:4px}
 .tz-q{font-size:15px;color:var(--text-muted)}
 .tz-q b{color:#fff}
@@ -372,6 +370,95 @@ input,textarea,select{font-size:16px}
 .dg-and{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
 .dg-q{font-size:15px;color:var(--text-muted)}
 #time-bar,#ex-bar,#gm-bar{transition:none}
+.bar-ghost{position:relative}
+.bar-ghost .bar-wrap{position:relative}
+#ghost{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;border-radius:1px;opacity:0;box-shadow:0 0 6px rgba(255,255,255,.7);transition:opacity .3s ease}
+#ghost.on{opacity:.9}
+#ghost-tag{position:absolute;top:10px;transform:translateX(-50%);font-size:10px;line-height:1;font-weight:700;letter-spacing:.05em;color:var(--text-muted);white-space:nowrap;opacity:0;transition:opacity .3s ease,color .2s ease;pointer-events:none}
+#ghost-tag.on{opacity:.85}
+#ghost-tag.past{color:#ff9b94}
+#stage-chip{margin-top:20px}
+.hook{color:#e3b341}
+.hook b{font-weight:700}
+.gm-ready{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.gm-ready .gr-label{font-size:11px;line-height:1;font-weight:700;letter-spacing:.18em;padding-left:.18em;text-transform:uppercase;color:#ff9b94}
+.gm-ready .gr-sub{font-size:12px;line-height:1;color:var(--text-muted)}
+.gr-orb{position:relative;width:80px;height:80px;animation:grIn .42s cubic-bezier(.2,.9,.25,1.1) both;filter:drop-shadow(0 0 10px rgba(255,107,99,.28))}
+.gr-orb svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.gr-track{fill:rgba(255,107,99,.1);stroke:rgba(255,107,99,.22);stroke-width:5}
+.gr-arc{fill:none;stroke:#ff6b63;stroke-width:5;stroke-linecap:round;stroke-dasharray:276.5;stroke-dashoffset:0;animation:grArc .7s linear forwards}
+.gr-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;line-height:1;color:#ff6b63;font-variant-numeric:tabular-nums;padding-top:2px}
+@keyframes grIn{from{transform:scale(.84);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes grArc{to{stroke-dashoffset:276.5}}
+.set-sec{margin-bottom:6px}
+.set-sec .control-block{margin-bottom:10px}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.stepper+.stepper{border-top:1px solid var(--border)}
+.stepper .nm{font-size:14px;color:var(--text-main)}
+.stepper .ctl{display:flex;align-items:center;gap:8px}
+.stepper .ctl b{min-width:30px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums;color:#fff}
+.stepper button{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--bg-main);color:var(--text-main);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.stepper button:disabled{opacity:.3;cursor:default}
+.hk-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 12px}
+.hk-chips{display:grid;gap:6px;margin:0 0 12px}
+.hk-chip{padding:8px 0;border-radius:9px;border:1px solid var(--border);background:var(--bg-main);color:var(--text-muted);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;position:relative}
+.hk-chip.active{border-color:var(--accent);color:#fff;background:rgba(88,166,255,.12)}
+.hk-chip i{position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:#e3b341}
+.hk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px}
+.hk-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;border-radius:11px;border:1px solid var(--border);background:var(--bg-soft);color:#fff;cursor:pointer;font-family:inherit;padding:0;transition:transform .15s ease,border-color .2s ease,background .2s ease}
+.hk-tile:active{transform:scale(.95)}
+.hk-tile b{font-size:14px;line-height:1;font-variant-numeric:tabular-nums}
+.hk-tile span{font-size:11px;line-height:1;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.hk-tile.has{border-color:rgba(227,179,65,.6);background:rgba(227,179,65,.1)}
+.hk-tile.has::after{content:'';position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:#e3b341}
+.hk-tile.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(88,166,255,.25)}
+.hk-edit{background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;text-align:center}
+.hk-edit .q{font-size:26px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:2px}
+.hk-edit .a{font-size:13px;color:var(--text-muted);margin-bottom:10px}
+.hk-edit .input-box{font-size:16px;letter-spacing:0;font-weight:500;margin-bottom:10px;text-align:left;padding:12px 14px;height:auto}
+.hk-edit .row2 button{flex:1}
+.collapse{display:grid;grid-template-rows:1fr;opacity:1;transform:none;transition:grid-template-rows .42s cubic-bezier(.4,0,.2,1),opacity .3s ease,transform .42s cubic-bezier(.4,0,.2,1)}
+.collapse>.collapse-in{min-height:0;overflow:hidden;padding:2px 3px 0;margin:-2px -3px 0}
+.collapse.off{grid-template-rows:0fr;opacity:0;transform:translateY(-10px) scale(.985);pointer-events:none}
+.collapse:not(.off):not(.instant)>.collapse-in>*{animation:cRise .45s cubic-bezier(.2,.8,.2,1) both}
+.collapse:not(.off):not(.instant)>.collapse-in>*:nth-child(2){animation-delay:.07s}
+.collapse:not(.off):not(.instant)>.collapse-in>*:nth-child(3){animation-delay:.14s}
+.collapse.instant,.collapse.instant>.collapse-in>*{transition:none!important;animation:none!important}
+@keyframes cRise{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+.weakhint{margin:0 0 12px;text-align:left;font-size:13px;line-height:1.45;border-left:3px solid var(--accent);padding:10px 12px;border-radius:8px;background:rgba(88,166,255,.08);color:var(--text-muted)}
+@media (prefers-reduced-motion:reduce){.collapse,.collapse>.collapse-in>*{transition:none!important;animation:none!important}}
+.math-viewport{overflow:visible}
+.math-display.exit-up{transform:translateY(-16px) scale(.97)}
+.math-display.enter-down{transform:translateY(16px) scale(.97)}
+.metric:empty{display:none}
+.input-box{font-family:'Space Grotesk',ui-rounded,'SF Pro Rounded',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;letter-spacing:.03em}
+.input-box::placeholder{font-weight:500;letter-spacing:0;opacity:.5}
+h3.grp{text-align:left;margin:16px 2px 8px}
+.topic.solo{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.topic.solo .topic-head{flex:1;min-width:0}
+.topic.solo .topic-head b{font-size:15px}
+.topic.solo .sub{font-size:12px}
+.topic.solo .topic-btns{margin:0!important;flex:none;width:auto}
+.topic.solo .topic-btns .primary-btn,.topic.solo .topic-btns .secondary-btn{flex:none;width:auto;padding:10px 16px;font-size:14px;white-space:nowrap;margin:0}
+.navrow{display:flex;gap:8px}.navrow .secondary-btn{flex:1;margin-top:10px}
+.gitem{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.grow{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.grow .gtxt{flex:1;min-width:0}.grow .gtxt b{display:block;color:#fff;font-size:15px}
+.grow .sub{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.35}
+.grow>button{flex:none;width:auto;margin:0;padding:10px 16px;font-size:14px}
+.gdet{border-top:1px solid var(--border);padding:0 14px}
+.gdet summary{cursor:pointer;font-size:12px;color:var(--text-muted);padding:8px 0;list-style:none}
+.gdet summary::-webkit-details-marker{display:none}
+.gdet summary::after{content:' \25be'}.gdet[open] summary::after{content:' \25b4'}
+.gdet .stats-mini{padding-bottom:10px}
+.hs-acts{display:flex;gap:6px;flex:none}
+.hs-b{width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:var(--bg-main);color:var(--text-main);font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.hs-b:disabled{opacity:.3;cursor:default}
+.hs-b.add{width:auto;padding:0 14px;font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-color:transparent}
+.hs-b.rm{color:#ff7b72}
+.hs-det>summary{cursor:pointer;list-style:none;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin:16px 2px 8px}
+.hs-det>summary::-webkit-details-marker{display:none}.hs-det>summary::after{content:' \25be'}.hs-det[open]>summary::after{content:' \25b4'}
+.hs-empty{font-size:13px;color:var(--text-muted);text-align:center;padding:10px}
 </style>
 </head>
 <body>
@@ -397,22 +484,24 @@ input,textarea,select{font-size:16px}
     <div class="fine hidden" id="welcome-note" style="margin:8px 0 0"></div>
     <div class="fine hidden" id="mastery-note" style="margin:8px 0 0">You know it all. Keep the weekly reviews going, push the Mixed speed check timer down towards 2 s, and try the Extras.</div>
   </div>
-  <div class="topic">
+  <div id="home-slot">
+  <div class="topic" data-hid="m">
     <div class="topic-head"><span class="sym m"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 15 L29 29 M29 15 L15 29" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><div><b>Multiplication</b><span class="sub" id="prog-m"></span></div></div>
     <div class="bar"><i id="bar-m"></i></div>
     <div class="topic-btns"><button class="primary-btn" data-act="learn" data-mode="m">Learn</button><button class="secondary-btn" data-act="test" data-mode="m">Test</button></div>
   </div>
-  <div class="topic">
+  <div class="topic" data-hid="s">
     <div class="topic-head"><span class="sym s"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 21 L22 33 M22 21 L10 33" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="31" y="22.4" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2</text></svg></span><div><b>Squares to 100</b><span class="sub" id="prog-s"></span></div></div>
     <div class="bar"><i id="bar-s"></i></div>
     <div class="topic-btns"><button class="primary-btn" data-act="learn" data-mode="s">Learn</button><button class="secondary-btn" data-act="test" data-mode="s">Test</button></div>
   </div>
-  <div class="topic">
+  <div class="topic" data-hid="c">
     <div class="topic-head"><span class="sym c"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 21 L22 33 M22 21 L10 33" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="31" y="22.4" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">3</text></svg></span><div><b>Cubes to 30</b><span class="sub" id="prog-c"></span></div></div>
     <div class="bar"><i id="bar-c"></i></div>
     <div class="topic-btns"><button class="primary-btn" data-act="learn" data-mode="c">Learn</button><button class="secondary-btn" data-act="test" data-mode="c">Test</button></div>
   </div>
-  <button class="secondary-btn" id="extras-btn">Extras &middot; letters, cards, pi</button>
+  </div>
+  <div class="navrow"><button class="secondary-btn" id="extras-btn">Extras</button><button class="secondary-btn" id="settings-btn">Settings</button></div>
   <button class="secondary-btn" id="stats-btn">Stats, backup &amp; sync</button>
   <div class="note" id="menu-streak"></div>
   <div class="save-note" id="save-note"></div>
@@ -422,31 +511,33 @@ input,textarea,select{font-size:16px}
 <!-- EXTRAS -->
 <div class="card hidden" id="extras-view">
   <h2>Extras</h2>
-  <div class="note" style="margin:-8px 0 14px">Side practice. None of this is part of your daily session.</div>
-  <div class="topic">
+  <div class="note" style="margin:-8px 0 6px">Side practice, outside your daily session. Choose what sits on your home screen in Settings.</div>
+  <div id="extras-slot">
+  <div class="topic" data-hid="l">
     <div class="topic-head"><span class="sym l" style="font-size:15px">A=1</span><div><b>Letters to 26</b><span class="sub" id="prog-l"></span></div></div>
     <div class="bar"><i id="bar-l"></i></div>
     <div class="topic-btns"><button class="primary-btn" data-act="learn" data-mode="l">Learn</button><button class="secondary-btn" data-act="test" data-mode="l">Test</button></div>
   </div>
-  <div class="topic">
+  <div class="topic solo" data-hid="cards">
     <div class="topic-head"><span class="sym k"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 11 C22 11 12 19 12 25 C12 29 16 31 19 29 C18.5 32 17 34 15 34 H29 C27 34 25.5 32 25 29 C28 31 32 29 32 25 C32 19 22 11 22 11 Z" fill="#fff"/></svg></span><div><b>Cards</b><span class="sub" id="prog-cards"></span></div></div>
-    <div class="topic-btns" style="margin-top:10px"><button class="primary-btn" id="cards-open">Memorise or count</button></div>
+    <div class="topic-btns" style="margin-top:10px"><button class="primary-btn" id="cards-open">Open</button></div>
   </div>
-  <div class="topic">
+  <div class="topic solo" data-hid="pi">
     <div class="topic-head"><span class="sym p"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M11 16.5 H33 M17 17 V31 M28 17 V28.5 Q28 31.5 31.5 31.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><div><b>Digits of pi</b><span class="sub" id="prog-pi"></span></div></div>
     <div class="topic-btns" style="margin-top:10px"><button class="primary-btn" id="pi-open">Open</button></div>
   </div>
-  <div class="topic">
+  <div class="topic solo" data-hid="add">
     <div class="topic-head"><span class="sym c"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 13 V31 M13 22 H31" stroke="#fff" stroke-width="4.4" stroke-linecap="round" fill="none"/></svg></span><div><b>Running addition</b><span class="sub">Numbers flash one at a time, then type the total</span></div></div>
     <div class="topic-btns" style="margin-top:10px"><button class="primary-btn" id="add-open">Open</button></div>
   </div>
-  <div class="topic">
-    <div class="topic-head"><span class="sym p" style="font-size:19px">24</span><div><b>Games</b><span class="sub">60-second sprint, anagrams, the 24 game, Countdown</span></div></div>
-    <div class="topic-btns" style="margin-top:10px"><button class="primary-btn" id="games-open">Open games</button></div>
+  <div class="topic solo" data-hid="games">
+    <div class="topic-head"><span class="sym p" style="font-size:19px">24</span><div><b>Games</b><span class="sub">Sprint, anagrams, Nim, time zones and more</span></div></div>
+    <div class="topic-btns" style="margin-top:10px"><button class="primary-btn" id="games-open">Open</button></div>
   </div>
-  <div class="topic">
+  <div class="topic solo" data-hid="ref">
     <div class="topic-head"><span class="sym c" style="font-size:18px">1/7</span><div><b>Reference sheet</b><span class="sub">Powers of 2, primes, fractions as decimals</span></div></div>
     <div class="topic-btns" style="margin-top:10px"><button class="secondary-btn" id="ref-open" style="margin-top:0">Open</button></div>
+  </div>
   </div>
   <button class="secondary-btn" id="extras-back">&larr; Back to menu</button>
 </div>
@@ -562,6 +653,7 @@ input,textarea,select{font-size:16px}
 <!-- TEST SETUP -->
 <div class="card hidden" id="setup-view">
   <h2 id="setup-title">Test</h2>
+  <div class="collapse" id="range-wrap"><div class="collapse-in">
   <div id="mult-controls">
     <div id="dual-a"></div>
     <div id="dual-b"></div>
@@ -569,6 +661,7 @@ input,textarea,select{font-size:16px}
   </div>
   <div id="pow-controls"><div id="dual-p"></div></div>
   <div class="fine" id="facts-line"></div>
+  </div></div>
   <div class="control-block">
     <div class="block-header"><span>Timer Limit:</span><span id="timer-val" style="color:var(--accent)">6.0s</span></div>
     <input type="range" id="timer-slider" min="1.5" max="30" step="0.5" value="6" class="standard-range">
@@ -582,6 +675,7 @@ input,textarea,select{font-size:16px}
     <div class="toggle-row"><span>Only my weak spots</span><input type="checkbox" id="weak-chk"></div>
     <div class="sub">Drills facts you've missed or answered slowly. They only leave the list after good recalls on separate days.</div>
   </div>
+  <div class="collapse off instant" id="weak-hint" aria-hidden="true"><div class="collapse-in"><div class="weakhint">Weak-spot mode pulls from everything you have practised, so the number ranges above are not used and are tucked away.</div></div></div>
   <div class="control-block">
     <div class="toggle-row"><span>Confirm each answer with Enter</span><input type="checkbox" id="confirm-chk"></div>
     <div class="sub">Nothing is accepted by itself. You press Enter (or the button) to submit, so a stray digit never counts.</div>
@@ -689,7 +783,7 @@ input,textarea,select{font-size:16px}
 <div class="card hidden" id="gm-play-view">
   <div class="header-stats">
     <button class="metric" id="gm-end">&larr; End</button>
-    <span class="metric" id="gm-info">&nbsp;</span>
+    <span class="metric" id="gm-info"></span>
     <span class="metric" id="gm-clock">--</span>
     <button class="metric" id="gm-pause" aria-label="Pause">&#10074;&#10074;</button>
   </div>
@@ -804,6 +898,79 @@ input,textarea,select{font-size:16px}
   <div class="row2 wrapact" id="dg-actions"></div>
 </div>
 
+<!-- DAY OF YEAR -->
+<div class="card hidden" id="dy-setup-view">
+  <h2>Day of the year</h2>
+  <div class="fine" style="text-align:left;margin-bottom:12px">A date appears. Type which day of the year it is: 1 January is day 1, so 26 August in an ordinary year is day 238.</div>
+  <div id="dy-setup-body"></div>
+  <button class="primary-btn" id="dy-start" style="margin-top:6px">Start</button>
+  <button class="secondary-btn" id="dy-setup-back">&larr; Back</button>
+</div>
+<div class="card hidden" id="dy-view">
+  <div class="header-stats">
+    <button class="metric" id="dy-end">&larr; End</button>
+    <span class="metric" id="dy-info">&nbsp;</span>
+    <span class="metric" id="dy-score">--</span>
+  </div>
+  <div class="gm-stage dg-stage" id="dy-stage"></div>
+  <div class="gm-msg" id="dy-msg"></div>
+  <input type="text" class="input-box" id="dy-input" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="3" aria-label="Day of the year">
+  <div class="row2 wrapact" id="dy-actions"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="card hidden" id="settings-view">
+  <h2>Settings</h2>
+  <div class="set-sec">
+    <h3 class="grp">Speed goal</h3>
+    <div class="control-block">
+      <div class="block-header"><span>Target per answer</span><span id="goal-val" style="color:var(--accent)">2.0 s</span></div>
+      <input type="range" id="goal-slider" min="1" max="4" step="0.1" value="2" class="standard-range">
+      <div class="toggle-row" style="margin-top:14px"><span>Tighten it for me as I improve</span><input type="checkbox" id="goal-auto"></div>
+      <div class="sub">With this on, the goal drops a step by itself once about 95% of your facts are mastered at the current speed. Turn it off to keep exactly what you set.</div>
+    </div>
+    <h3 class="grp">New facts per day</h3>
+    <div class="control-block">
+      <div id="quota-rows"></div>
+      <div class="toggle-row" style="margin-top:10px"><span>Adjust it for me</span><input type="checkbox" id="quota-auto"></div>
+      <div class="sub">With this on, the daily amount goes up after strong Learn sessions and down after shaky ones. Changes you make here apply to today straight away.</div>
+    </div>
+    <h3 class="grp">Race your best</h3>
+    <div class="control-block">
+      <div class="block-header"><span>Marker on the timer bar</span></div>
+      <div class="tabs" id="ghost-tabs"><button class="etab" data-gh="off">Off</button><button class="etab" data-gh="best">Your best</button><button class="etab" data-gh="last">Last time</button></div>
+      <div class="sub" style="margin-top:10px">A thin marker on the timer bar shows how fast you answered this fact. Beat it and the bar tells you. It is only shown for facts you have answered before.</div>
+    </div>
+    <h3 class="grp">Hints and memory hooks</h3>
+    <div class="control-block">
+      <div class="toggle-row"><span>Show hints after a miss</span><input type="checkbox" id="hints-on"></div>
+      <div class="sub">The quick method that appears when you get something wrong or meet a new fact, plus any personal hooks you write. Turn it off to hide all of it.</div>
+    </div>
+    <div class="collapse off instant" id="hooks-open" aria-hidden="true"><div class="collapse-in"><button class="secondary-btn" id="hooks-btn">Customise your hooks <span id="hooks-count" style="opacity:.6"></span></button></div></div>
+  </div>
+  <h3 class="grp">Home screen</h3>
+  <div class="note" style="margin:0 0 10px;text-align:left">Choose what sits on your home screen and in what order. Anything you take off still lives in Extras. Games you add show up as one-tap shortcuts.</div>
+  <div id="hs-body"></div>
+  <button class="secondary-btn" id="hs-reset">Reset home screen to default</button>
+  <button class="secondary-btn" id="settings-back">&larr; Back to menu</button>
+</div>
+
+<!-- HOOKS -->
+<div class="card hidden" id="hooks-view">
+  <h2>Memory hooks</h2>
+  <div class="fine" style="text-align:left;margin-bottom:12px">Pick a fact and write your own hook for it, like "my old house number". It shows under the answer whenever you miss that fact or meet it for the first time.</div>
+  <div class="hk-tabs" id="hk-tabs"><button class="etab" data-hkt="m">&times;</button><button class="etab" data-hkt="s">x&sup2;</button><button class="etab" data-hkt="c">x&sup3;</button><button class="etab" data-hkt="l">A&ndash;Z</button></div>
+  <div class="hk-chips" id="hk-chips"></div>
+  <div class="collapse off instant" id="hk-edit-wrap" aria-hidden="true"><div class="collapse-in"><div class="hk-edit" id="hk-edit">
+    <div class="q" id="hk-q"></div><div class="a" id="hk-a"></div>
+    <input type="text" class="input-box" id="hk-input" maxlength="90" placeholder="Your hook..." autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Memory hook">
+    <div class="row2"><button class="primary-btn" id="hk-save">Save</button><button class="secondary-btn" id="hk-clear">Remove</button><button class="secondary-btn" id="hk-close">Close</button></div>
+  </div></div></div>
+  <div class="hk-grid" id="hk-grid"></div>
+  <div class="fine" id="hk-count" style="margin-top:12px"></div>
+  <button class="secondary-btn" id="hk-back">&larr; Back to settings</button>
+</div>
+
 <!-- TIME ZONES -->
 <div class="card hidden" id="tz-setup-view">
   <h2>Time zones</h2>
@@ -841,7 +1008,7 @@ input,textarea,select{font-size:16px}
     <button class="metric" id="pause-btn" aria-label="Pause">&#10074;&#10074;</button>
   </div>
   <div id="sub-stats"></div>
-  <div class="bar-wrap"><div id="time-bar"></div></div>
+  <div class="bar-ghost"><div class="bar-wrap"><div id="time-bar"></div><div id="ghost"></div></div><div id="ghost-tag"></div></div>
   <div id="stage-chip"></div>
   <div class="math-viewport"><div class="math-display" id="problem-canvas">--</div></div>
   <input type="text" class="input-box" id="user-input" placeholder="Answer..." inputmode="numeric" enterkeyhint="done" pattern="[0-9]*" maxlength="7" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Your answer">
@@ -1000,7 +1167,7 @@ input,textarea,select{font-size:16px}
   var LS = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   };
-  function newStore() { return { v: 3, facts: {}, history: [], best: {}, settings: {}, days: {}, intro: {}, introKeys: {}, cap: {}, extra: { cards: [], count: [], exams: [], sprint: [], ana: [], g24: [], add: [], cd: [], rom: [], nim: [], gl: [], mem: [], dht: [], tz: [], dg: [], pi: { known: 0, best: 0 } }, ms: {}, epoch: 0, snap: null, updated: 0 }; }
+  function newStore() { return { v: 3, facts: {}, history: [], best: {}, settings: {}, days: {}, intro: {}, introKeys: {}, cap: {}, extra: { cards: [], count: [], exams: [], sprint: [], ana: [], g24: [], add: [], cd: [], rom: [], nim: [], gl: [], mem: [], dht: [], tz: [], dg: [], dy: [], pi: { known: 0, best: 0 }, pace: {} }, ms: {}, epoch: 0, snap: null, updated: 0 }; }
   function validStore(s) { return !!s && s.v === 3 && s.facts && typeof s.facts === 'object'; }
   function fixStore(s) {
     s.history = s.history || []; s.best = s.best || {}; s.settings = s.settings || {}; s.days = s.days || {};
@@ -1008,6 +1175,7 @@ input,textarea,select{font-size:16px}
     s.settings.quota = s.settings.quota || {};
     ['m', 's', 'c', 'l'].forEach(function (m) { if (!s.settings.quota[m]) s.settings.quota[m] = QUOTA[m].def; });
     s.ms = s.ms || {}; s.epoch = +s.epoch || 0;
+    s.extra = s.extra || {}; s.extra.pace = (s.extra.pace && typeof s.extra.pace === 'object') ? s.extra.pace : {};
     // Repair anything odd (an old bug, a bad sync, a hand-edited backup) so one bad record can never break the app.
     var bk = blankRec(), nums = ['s', 'c', 'm', 't', 'l', 'S', 'D', 'due', 'last', 'step', 'lapses', 'reps', 'fast', 'u', 'lm', 'lc', 'f'], fk;
     for (fk in s.facts) {
@@ -1019,7 +1187,7 @@ input,textarea,select{font-size:16px}
       if (fr.st === 'review' && fr.S <= 0) fr.S = 1;
     }
     s.extra = s.extra || {}; s.extra.cards = s.extra.cards || []; s.extra.count = s.extra.count || []; s.extra.exams = s.extra.exams || []; s.extra.sprint = s.extra.sprint || [];
-    ['ana', 'g24', 'add', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht', 'tz', 'dg'].forEach(function (g) { s.extra[g] = s.extra[g] || []; });
+    ['ana', 'g24', 'add', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht', 'tz', 'dg', 'dy'].forEach(function (g) { s.extra[g] = s.extra[g] || []; });
     s.extra.pi = s.extra.pi || {}; s.extra.pi.known = s.extra.pi.known || 0; s.extra.pi.best = s.extra.pi.best || 0;
     return s;
   }
@@ -1082,13 +1250,18 @@ input,textarea,select{font-size:16px}
     [a.cap, b.cap].forEach(function (src) {
       for (d in (src || {})) { out.cap[d] = out.cap[d] || {}; for (m in src[d]) out.cap[d][m] = Math.max(out.cap[d][m] || 0, src[d][m]); }
     });
-    ['cards', 'count', 'exams', 'sprint', 'ana', 'g24', 'add', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht', 'tz', 'dg'].forEach(function (nm) {
+    ['cards', 'count', 'exams', 'sprint', 'ana', 'g24', 'add', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht', 'tz', 'dg', 'dy'].forEach(function (nm) {
       var sn = {}, lst = [];
       ((a.extra || {})[nm] || []).concat(((b.extra || {})[nm]) || []).forEach(function (h) { if (!sn[h.t]) { sn[h.t] = 1; lst.push(h); } });
       lst.sort(function (p, q) { return p.t - q.t; });
       out.extra[nm] = nm === 'exams' ? trimExams(lst) : lst.slice(-200);
     });
     out.extra.pi = { known: Math.max(((a.extra || {}).pi || {}).known || 0, ((b.extra || {}).pi || {}).known || 0), best: Math.max(((a.extra || {}).pi || {}).best || 0, ((b.extra || {}).pi || {}).best || 0) };
+    out.extra.pace = {};
+    [a, b].forEach(function (src) {   // measured timings: keep whichever device has seen more of each kind
+      var pp = (src.extra || {}).pace || {};
+      for (var pm in pp) for (var pc in pp[pm]) { var o2 = out.extra.pace[pm] = out.extra.pace[pm] || {}, e2 = pp[pm][pc]; if (e2 && (!o2[pc] || e2.n > o2[pc].n)) o2[pc] = e2; }
+    });
     [a.ms, b.ms].forEach(function (src) { for (var mk2 in (src || {})) out.ms[mk2] = Math.max(out.ms[mk2] || 0, src[mk2]); });
     // Settings: the device that was used most recently wins, any missing keys are filled from the other side.
     var newer = (a.updated || 0) >= (b.updated || 0) ? a : b, older = newer === a ? b : a;
@@ -1298,7 +1471,7 @@ input,textarea,select{font-size:16px}
   // Longer answers get 0.3s per extra digit for typing.
   // The "solid" speed goal starts at 2 s and tightens step by step once nearly everything is mastered at the current goal.
   var GOALS = [2000, 1700, 1450, 1250, 1100];
-  function goalMs() { var g = +(settings && settings.goal); return GOALS.indexOf(g) >= 0 ? g : 2000; }
+  function goalMs() { var g = +(settings && settings.goal); return (g >= 800 && g <= 6000) ? Math.round(g) : 2000; }
   function targetFor(key, ans) {
     var r = facts[key], base = 4000;
     if (r && r.st === 'review' && r.S >= 3) base = goalMs();
@@ -1685,7 +1858,7 @@ input,textarea,select{font-size:16px}
   function brStop() { if (brRaf) { (window.cancelAnimationFrame || clearTimeout)(brRaf); brRaf = 0; } }
   function startBreak() {
     var id = sessionId, left = session.kind === 'retry' ? drillLeft() : (session.queue ? session.queue.length : session.total - session.scored);
-    session.brk = session.scored; snapSave();
+    session.brk = session.scored; session._skipPace = true; snapSave();
     clearInterval(clock); state = 'break'; brReady = false;
     try { inputArea.blur(); } catch (e) {}
     $('br-sub').textContent = session.scored + ' done' + (session.kind === 'learn' ? '' : ' · ' + left + ' to go') + '. Look away from the screen and let your shoulders drop.';
@@ -1712,7 +1885,7 @@ input,textarea,select{font-size:16px}
   var heldNext = null;
   function nextQuestion(first, noBreak) {
     if (!inGame) return;
-    if (document.hidden && !first) { heldNext = [first, noBreak]; return; }
+    if (document.hidden && !first) { heldNext = [first, noBreak]; if (session) session._skipPace = true; return; }
     var f;
     if (!first && !noBreak && breakDue()) { startBreak(); return; }
     if (session.queue) {
@@ -1748,9 +1921,26 @@ input,textarea,select{font-size:16px}
     chip.innerHTML = '<span class="stage ' + cls + '">' + label + '</span>';
   }
 
+  // Timing what a question really costs you (answer, feedback flash, misses, new-fact intros), per section, so estimates are yours.
+  function paceNote(prev) {
+    var s = session;
+    if (!s || !prev || !prev._t0 || prev._sid !== sessionId) return;
+    if (s._skipPace) { s._skipPace = false; return; }
+    var m = prev.mode, learn = s.kind === 'learn' || s.kind === 'recap', test = s.kind === 'test';
+    if (!(learn || test) || !/^[mscl]$/.test(m || '')) return;
+    var d = (Date.now() - prev._t0) / 1000, cat;
+    if (!(d > 0.3 && d < 40)) return;
+    if (learn) { cat = prev.intro ? 'i' : (prev._ok === 1 ? 'o' : (prev._ok === 0 ? 'x' : null)); }
+    else { cat = prev._ok === 1 ? 'to' : (prev._ok === 0 ? 'tx' : null); d = d - (prev._ms || 0) / 1000; if (d < 0.1) return; }
+    if (!cat) return;
+    var P = store.extra.pace = store.extra.pace || {}, pm = P[m] = P[m] || {}, e = pm[cat] = pm[cat] || { n: 0, s: d };
+    e.s = Math.round((e.n < 1 ? d : e.s + (d - e.s) * Math.max(0.08, 1 / (e.n + 1))) * 100) / 100; e.n = Math.min(400, e.n + 1);
+  }
   function setupQuestion(f, first) {
-    cur = f; state = 'animating'; waitingForNext = false;
+    paceNote(cur);
+    cur = f; f._t0 = Date.now(); f._sid = sessionId; state = 'animating'; waitingForNext = false;
     f.lim = cfg.timer * 1000 * (f.fac ? 1.6 : 1);
+    setGhost(f);
     var ik = f.alpha ? 'alpha' : (f.fac ? 'fac' : 'num');
     inputArea.setAttribute('inputmode', ik === 'alpha' ? 'text' : (ik === 'fac' ? 'tel' : 'numeric'));
     inputArea.setAttribute('maxlength', ik === 'alpha' ? '1' : (ik === 'fac' ? '6' : '7'));
@@ -1773,7 +1963,7 @@ input,textarea,select{font-size:16px}
         $('timer').textContent = cur.leech ? 'Study' : 'Learn'; $('timer').style.color = 'var(--accent)';
         $('time-bar').style.width = '0%';
         banner.className = 'bg-info pop-visible'; banner.style.opacity = '1';
-        banner.innerHTML = '<div>' + (cur.leech ? 'TRICKY. Study it, then type ' : 'NEW. Type ') + cur.ans + (cur.leech ? '' : ' to lock it in') + '</div><div class="hint-text">' + cur.hint + '</div>';
+        banner.innerHTML = '<div>' + (cur.leech ? 'TRICKY. Study it, then type ' : 'NEW. Type ') + cur.ans + (cur.leech ? '' : ' to lock it in') + '</div>' + hintHTML(cur);
         if (!cur.leech) knowBtn.classList.remove('hidden');
       } else {
         canvas.textContent = cur.text; fitCanvas(); $('timer').style.color = 'var(--text-muted)';
@@ -1816,6 +2006,7 @@ input,textarea,select{font-size:16px}
     var pct = rem / lim * 100;
     setBar($('time-bar'), pct, pct < 30 ? '#da3637' : (pct < 55 ? '#d29922' : 'var(--accent)'), 60);
     $('timer').style.color = pct < 30 ? '#ff7b72' : (pct < 55 ? '#e3b341' : 'var(--text-muted)');
+    if (cur.ghostMs) $('ghost-tag').classList.toggle('past', pct < cur.ghostPct);
   }
   function elapsed() { var lim = cur.lim; return Math.max(0, Math.min(lim, lim - (deadline - performance.now()))); }
   function onTimeUp() {
@@ -1892,6 +2083,7 @@ input,textarea,select{font-size:16px}
   function dayTick() { var d = dayStr(Date.now()); store.days[d] = (store.days[d] || 0) + 1; }
 
   function introDone(known) {
+    cur._ok = 1;
     lockedVal = inputArea.value;
     var r = rec(cur.key), now = Date.now();
     r.u = now; r.l = now; r.last = now;
@@ -1910,13 +2102,14 @@ input,textarea,select{font-size:16px}
 
   function resolve(ok, ms, timeout) {
     clearInterval(clock);
+    cur._ok = ok ? 1 : 0; cur._ms = isFinite(ms) ? ms : 0;
     lockedVal = inputArea.value;
     session.inflight = null;
     var free = !!cur.free, now = Date.now();
     if (!isFinite(ms) || ms < 0) ms = cur.lim || 6000;
     // Factor questions are free practice: they never touch the schedule, so they use a throw-away record.
     var r = free ? blankRec() : rec(cur.key), tgt = free ? 4500 : targetFor(cur.key, cur.ans), g = gradeFor(ok, ms, tgt), info = null;
-    var prevL = r.l, cleanRecall = false, practice = session.kind === 'retry' || free, wasNew = r.st === 'new';
+    var prevFast = r.fast, prevL = r.l, cleanRecall = false, practice = session.kind === 'retry' || free, wasNew = r.st === 'new';
     r.s++; r.l = now; r.u = now;
     r.t = r.t ? Math.round(r.t * 0.6 + ms * 0.4) : Math.round(ms);
     if (ok) {
@@ -1932,6 +2125,7 @@ input,textarea,select{font-size:16px}
         } else if (g === 2) { r.sl = true; }
       }
       if (!r.fast || ms < r.fast) r.fast = Math.round(ms);
+      r.pv = Math.round(ms);
       session.streak++; if (session.streak > session.bestStreak) session.bestStreak = session.streak;
     } else {
       // A fact counts as one miss per session, however many times the drill asks it again.
@@ -1975,7 +2169,7 @@ input,textarea,select{font-size:16px}
       if (cleanRecall) nxt += '<div class="hint-text">' + (isWeak(r) ? 'Good spaced recall. One more good day clears it' : 'Weak spot cleared ✓') + '</div>';
       else if (!practice && isWeak(r)) nxt += '<div class="hint-text">Still a weak spot. It clears after good recalls on separate days</div>';
       banner.className = 'bg-correct pop-visible'; banner.style.opacity = '1';
-      banner.innerHTML = '<div>' + lab + ' <span style="font-weight:400">' + (ms / 1000).toFixed(1) + 's</span></div>' + nxt;
+      banner.innerHTML = '<div>' + lab + ' <span style="font-weight:400">' + (ms / 1000).toFixed(1) + 's</span></div>' + ghostVerdict(ms, cur, prevFast) + nxt;
       setTimeout(function () { if (id === sessionId) nextQuestion(false); }, g === 2 ? 700 : 320);
     } else {
       banner.className = 'bg-wrong pop-visible'; banner.style.opacity = '1';
@@ -1985,7 +2179,7 @@ input,textarea,select{font-size:16px}
       else if (r.lapses >= 4) extra = '<div class="hint-text">This one keeps slipping. It will come back as a tricky fact</div>';
       var dd = session.drill[cur.key];
       if (dd) extra += '<div class="hint-text">Drill: ' + dd.need + ' correct answers needed. It comes back in a couple of questions</div>';
-      banner.innerHTML = '<div>' + m + '</div><div class="hint-text">' + cur.hint + '</div>' + extra + '<div class="hint-text">' + (cur.fac ? 'Type one pair to lock it in' : 'Type ' + cur.ans + ' to lock it in') + '</div>';
+      banner.innerHTML = '<div>' + m + '</div>' + hintHTML(cur) + extra + '<div class="hint-text">' + (cur.fac ? 'Type one pair to lock it in' : 'Type ' + cur.ans + ' to lock it in') + '</div>';
       // Hold for one second so a late Enter or stray tap cannot skip the answer before you have seen it.
       inputArea.value = '';
       waitingForNext = true; holdUntil = Date.now() + 450;
@@ -2006,6 +2200,7 @@ input,textarea,select{font-size:16px}
   // ---------- pause ----------
   function pause() {
     if (state !== 'running') return;
+    if (session) session._skipPace = true;
     clearInterval(clock);
     remaining = deadline - performance.now();
     state = 'paused';
@@ -2093,9 +2288,11 @@ input,textarea,select{font-size:16px}
   function advanceGoal() {
     var o = overview(['m', 's', 'c']);
     if (!o.total || o.mastered < o.total * 0.95) return 0;
-    var i = GOALS.indexOf(goalMs());
-    if (i < 0 || i >= GOALS.length - 1) return 0;
-    settings.goal = GOALS[i + 1];
+    if (settings.goalAuto === false) return 0;
+    var cur0 = goalMs(), nxt = 0;
+    GOALS.forEach(function (x) { if (x < cur0 && x > nxt) nxt = x; });
+    if (!nxt) return 0;
+    settings.goal = nxt;
     return settings.goal;
   }
   // ---------- end of session ----------
@@ -2115,6 +2312,7 @@ input,textarea,select{font-size:16px}
       s.modes.forEach(function (m) {
         var arr = s.answered.filter(function (x) { return x.mode === m; });
         if (arr.length < 10) return;
+        if (settings.quotaAuto === false) return;
         var a = arr.filter(function (x) { return x.ok; }).length / arr.length, q = settings.quota[m], Q = QUOTA[m];
         if (a >= 0.92) q = Math.min(Q.max, q + 1); else if (a < 0.78) q = Math.max(Q.min, q - 1);
         settings.quota[m] = q;
@@ -2140,7 +2338,7 @@ input,textarea,select{font-size:16px}
     $('end-ms').innerHTML = mls.map(function (x) { return '<div>' + x + '</div>'; }).join('');
     var missed = [], seen = {}, mc = {};
     s.answered.forEach(function (x) { if (!x.ok) { mc[x.key] = (mc[x.key] || 0) + 1; if (!seen[x.key]) { seen[x.key] = 1; missed.push(x); } } });
-    $('end-missed').innerHTML = missed.length ? '<h3>Missed this session</h3>' + missed.slice(0, 10).map(function (x) {
+    $('end-missed').innerHTML = missed.length ? '<h3>Missed this session (' + missed.length + ')</h3>' + missed.map(function (x) {
       var f = buildFact(x.key);
       return '<div class="missed-item"><span>' + f.text + '</span><span>' + f.ans + '</span></div>';
     }).join('') : '';
@@ -2952,7 +3150,7 @@ input,textarea,select{font-size:16px}
         return '<div class="missed-item"><span>' + f.text + ' = ' + f.ans + '</span><span>' + side + '</span></div>';
       }).join('');
     } else if (n) h += '<h3>Missed facts</h3><div class="empty-note">None. Perfect run.</div>';
-    var slow = good.slice().sort(function (a, b) { return b.ms - a.ms; }).filter(function (x) { return x.ms > goal * 1.5; }).slice(0, 8);
+    var slow = good.slice().sort(function (a, b) { return b.ms - a.ms; }).filter(function (x) { return x.ms > goal * 1.5; }).slice(0, 25);
     if (slow.length) h += '<h3>Right, but slow</h3>' + slow.map(function (x) {
       var f = buildFact(x.k, !!x.sw, !!x.rv);
       return '<div class="slow-item"><span>' + f.text + ' = ' + f.ans + '</span><span>' + (x.ms / 1000).toFixed(1) + 's</span></div>';
@@ -3035,7 +3233,8 @@ input,textarea,select{font-size:16px}
     var idx = {};
     ['m', 's', 'c'].forEach(function (m) { learnKeys(m).forEach(function (k) { var a = String(buildFact(k).ans); (idx[a] = idx[a] || []).push(k); }); });
     var rows = Object.keys(facts).filter(function (k) { var r = facts[k]; return 'msc'.indexOf(k.charAt(0)) >= 0 && r.wa && r.m > 0; })
-      .sort(function (a, b) { return facts[b].m - facts[a].m; }).slice(0, 8);
+      .sort(function (a, b) { return facts[b].m - facts[a].m; });
+    var patTotal = rows.length; rows = rows.slice(0, 60);
     patternKeys = [];
     if (!rows.length) { box.innerHTML = '<div class="empty-note">Patterns show up when a miss was a wrong number, for example a neighbouring fact.</div>'; $('pat-btn').classList.add('hidden'); return; }
     box.innerHTML = rows.map(function (k) {
@@ -3043,7 +3242,7 @@ input,textarea,select{font-size:16px}
       patternKeys.push(k); if (other && patternKeys.indexOf(other) < 0) patternKeys.push(other);
       var oth = other ? buildFact(other) : null;
       return '<div class="slow-item"><span>' + f.text + ' = ' + f.ans + '</span><span>you said ' + w + (oth ? ' (' + oth.text + ')' : '') + '</span></div>';
-    }).join('');
+    }).join('') + (patTotal > rows.length ? '<div class="empty-note">Showing the ' + rows.length + ' most missed of ' + patTotal + '.</div>' : '');
     $('pat-btn').classList.remove('hidden');
   }
   $('pat-btn').addEventListener('click', function () {
@@ -3541,7 +3740,7 @@ input,textarea,select{font-size:16px}
     var tok = gm.tok, step = 3;
     (function ready() {
       if (!gm || gm.tok !== tok) return;
-      if (step > 0) { gmStage.innerHTML = '<div class="gm-ready"><small>Get ready · don\'t add this</small><b>' + step + '</b></div>'; step--; setTimeout(ready, 700); return; }
+      if (step > 0) { gmStage.innerHTML = '<div class="gm-ready"><div class="gr-label">Get ready</div><div class="gr-orb"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gr-track" cx="50" cy="50" r="44"/><circle class="gr-arc" cx="50" cy="50" r="44"/></svg><span class="gr-num">' + step + '</span></div><div class="gr-sub">Don\'t add these</div></div>'; step--; setTimeout(ready, 700); return; }
       gm.phase = 'show'; show(0);
     })();
     function show(i) {
@@ -3598,7 +3797,7 @@ input,textarea,select{font-size:16px}
     return 'median ' + fmtS(recent) + (Math.abs(d) < 3 ? ' (steady)' : (d < 0 ? ' <i class="up">' + Math.round(-d) + '% faster</i>' : ' <i class="down">' + Math.round(d) + '% slower</i>'));
   }
   function hubStats(game) {
-    if (game === 'nim') return nimStats(); if (game === 'gl') return glStats(); if (game === 'mem') return memStats(); if (game === 'dht') return dhtStats(); if (game === 'tz') return tzStats(); if (game === 'dg') return dgStats();
+    if (game === 'nim') return nimStats(); if (game === 'gl') return glStats(); if (game === 'mem') return memStats(); if (game === 'dht') return dhtStats(); if (game === 'tz') return tzStats(); if (game === 'dg') return dgStats(); if (game === 'dy') return dyStats();
     var a = store.extra[game] || [], h = '';
     if (!a.length) return '<div class="empty-note">No rounds yet.</div>';
     if (game === 'ana') {
@@ -3629,22 +3828,28 @@ input,textarea,select{font-size:16px}
     return h;
   }
   var GM_DESC = { rom: 'Convert between numbers and Roman numerals, from 1 up to 3999.', ana: 'Find a word that uses every letter. Choose 4 to 9 letters and a time limit.', g24: 'Four numbers from 1 to 9. Make 24 with + − × ÷ and brackets. Every puzzle is solvable.', add: 'Numbers appear one at a time at your speed. Keep a running total, then type it.', cd: 'Six numbers and a target. Get as close as you can with + − × ÷ in 30 seconds.' };
+  var GM_SHORT = { sprint: 'As many right answers as you can in 60 seconds', dht: 'Double, halve or triple random numbers', g24: 'Make 24 from four numbers', cd: 'Hit the target from six numbers', ana: 'Find a word that uses every letter', rom: 'Numbers to Roman numerals and back', mem: 'Digits flash, then type them back', gl: 'Estimate a flashed crowd at a glance', nim: 'Matchstick Nim against the computer', dg: 'How many days between two dates', dy: 'Which day of the year is this date', tz: 'What time is it in another city' };
+  var GM_GROUPS = [['Quick numbers', ['sprint', 'dht', 'g24', 'cd']], ['Words & memory', ['ana', 'rom', 'mem', 'gl']], ['Strategy', ['nim']], ['Dates & time', ['dg', 'dy', 'tz']]];
   function openGamesHub() {
-    var h = '<div class="topic"><div class="topic-head"><div><b>60-second sprint</b><span class="sub">As many right answers as you can from your learnt facts in a minute</span></div></div><div class="topic-btns" style="margin-top:10px"><button class="primary-btn" data-play="sprint">Play</button></div></div>';
-    Object.keys(GM_NAMES).filter(function (g) { return g !== 'add'; }).forEach(function (g) {
-      h += '<div class="topic"><div class="topic-head"><div><b>' + GM_NAMES[g] + '</b><span class="sub">' + GM_DESC[g] + '</span></div></div><div class="topic-btns" style="margin-top:10px"><button class="primary-btn" data-play="' + g + '">Play</button></div><div class="stats-mini">' + hubStats(g) + '</div></div>';
-    });
+    if (gameFromHome) { gameFromHome = false; updateMenu(); showView('menu-view'); return; }
+    var h = '', seen = {};
+    function item(g) {
+      var nm = g === 'sprint' ? '60-second sprint' : GM_NAMES[g], ds = GM_SHORT[g] || GM_DESC[g];
+      return '<div class="gitem"><div class="grow"><div class="gtxt"><b>' + nm + '</b><span class="sub">' + ds + '</span></div><button class="primary-btn" data-play="' + g + '">Play</button></div>' + (g === 'sprint' ? '' : '<details class="gdet"><summary>Your results</summary><div class="stats-mini">' + hubStats(g) + '</div></details>') + '</div>';
+    }
+    GM_GROUPS.forEach(function (grp) { h += '<h3 class="grp">' + grp[0] + '</h3>'; grp[1].forEach(function (g) { seen[g] = 1; h += item(g); }); });
+    Object.keys(GM_NAMES).filter(function (g) { return g !== 'add' && !seen[g]; }).forEach(function (g) { h += item(g); });
     $('gm-hub-body').innerHTML = h;
     showView('gm-hub-view');
   }
   $('gm-hub-body').addEventListener('click', function (e) {
     var b = e.target, g = b && b.getAttribute ? b.getAttribute('data-play') : null;
-    if (g === 'sprint') openSprintSetup(); else if (g === 'nim') openNimSetup(); else if (g === 'gl') openGlSetup(); else if (g === 'mem') openMemSetup(); else if (g === 'dht') openDhtSetup(); else if (g === 'tz') openTzSetup(); else if (g === 'dg') openDgSetup(); else if (g) openGmSetup(g);
+    if (g) openGame(g);
   });
-  $('games-open').addEventListener('click', openGamesHub);
+  $('games-open').addEventListener('click', function () { gameFromHome = false; openGamesHub(); });
   $('gm-hub-back').addEventListener('click', openExtras);
   function openGmSetup(g) { gmGame = g; gmCfg = gmSettings(g); gmSetupRender(); showView('gm-setup-view'); }
-  function tabsHTML(key, vals, labels, cur) { return '<div class="tabs wrap">' + vals.map(function (v, i) { return '<button class="etab' + (String(cur) === String(v) ? ' active' : '') + '" data-set="' + key + '" data-val="' + v + '">' + labels[i] + '</button>'; }).join('') + '</div>'; }
+  function tabsHTML(key, vals, labels, cur) { var sp = tabSpans(labels); return '<div class="tabs wrap">' + vals.map(function (v, i) { return '<button class="etab' + (String(cur) === String(v) ? ' active' : '') + '" style="grid-column:span ' + sp[i] + '" data-set="' + key + '" data-val="' + v + '">' + labels[i] + '</button>'; }).join('') + '</div>'; }
   function numHTML(key, label, val, min, max, step) { return '<div class="toggle-row" style="margin-top:12px"><span>' + label + '</span><input type="number" class="num-in" data-num="' + key + '" value="' + val + '" min="' + min + '" max="' + max + '" step="' + step + '" inputmode="decimal"></div>'; }
   function gmSetupRender() {
     var g = gmGame, c = gmCfg, h = '<div class="control-block">';
@@ -4415,6 +4620,97 @@ input,textarea,select{font-size:16px}
     return h;
   }
 
+  // ---------------- DAY OF THE YEAR ----------------
+  GM_NAMES.dy = 'Day of the year';
+  GM_DEF.dy = { lv: 0 };
+  GM_DESC.dy = 'A date appears and you type which day of the year it is, for example 26 August is day 238. Three levels, up to leap years.';
+  var DY_LV = ['Easy', 'Medium', 'Hard'];
+  var dyCfg = null, dy = null;
+  var yStage = $('dy-stage'), yMsg = $('dy-msg'), yIn = $('dy-input'), yActs = $('dy-actions');
+  function dyOrd(n) { var r = n % 100, s = (r >= 11 && r <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'); return n + s; }
+  function dyGen(lv) {
+    var y, m, d, g, dim;
+    for (g = 0; g < 100; g++) {
+      if (lv === 2) y = 2000 + rand(41); else { do { y = 2020 + rand(15); } while (dgLeap(y)); }
+      m = rand(12); dim = dgDim(y, m);
+      if (lv === 0) d = Math.random() < 0.5 ? 1 : dim; else d = 1 + rand(dim);
+      var n = dgGap({ y: y, m: 0, d: 1 }, { y: y, m: m, d: d }) + 1;
+      if (lv === 2 && !dgLeap(y) && Math.random() < 0.6) continue;   // Hard leans on leap years
+      return { y: y, m: m, d: d, n: n, lv: lv };
+    }
+    return { y: 2026, m: 7, d: 26, n: 238, lv: lv };
+  }
+  function dyWhy(q) {
+    if (q.m === 0) return q.d + ' (January) = <b>' + q.n + '</b>';
+    var parts = [], tot = 0, i;
+    for (i = 0; i < q.m; i++) { parts.push(dgDim(q.y, i)); tot += dgDim(q.y, i); }
+    return parts.join(' + ') + ' = ' + tot + ' days before ' + DG_MON[q.m] + (dgLeap(q.y) ? ' (leap year, February has 29)' : '') + '<br>' + tot + ' + ' + q.d + ' = <b>' + q.n + '</b>';
+  }
+  function openDySetup() { dyCfg = gmSettings('dy'); dySetupRender(); showView('dy-setup-view'); }
+  function dySetupRender() {
+    var c = dyCfg, d = ['First and last day of each month in an ordinary year. These are the landmarks everything else is counted from.', 'Any date in an ordinary year.', 'Any date, any year from 2000 to 2040, so leap years change the answer after February.'];
+    $('dy-setup-body').innerHTML = '<div class="control-block"><div class="block-header">Level</div>' + tabsHTML('lv', [0, 1, 2], DY_LV, c.lv) + '<div class="fine" style="margin:10px 0 0;text-align:left">' + d[c.lv] + '</div></div><h3>Your results</h3><div class="stats-mini">' + dyStats() + '</div>';
+  }
+  $('dy-setup-body').addEventListener('click', function (e) {
+    var b = e.target; while (b && b.getAttribute && !b.getAttribute('data-set') && b.parentNode && b.id !== 'dy-setup-body') b = b.parentNode;
+    var k = b && b.getAttribute ? b.getAttribute('data-set') : null; if (!k) return;
+    dyCfg[k] = +b.getAttribute('data-val'); dySetupRender();
+  });
+  $('dy-setup-back').addEventListener('click', openGamesHub);
+  $('dy-start').addEventListener('click', function () {
+    var c = dyCfg; c.lv = nNum(c.lv, 0, 2, 0); nSave('dy', c);
+    dy = { lv: c.lv, phase: 'idle', n: 0, ok: 0, times: [] };
+    showView('dy-view'); keepAwake(); kb(yIn); dyNext();
+  });
+  function dyNext() {
+    if (!dy) return;
+    var q = dyGen(dy.lv); dy.q = q; dy.phase = 'ask'; dy.t0 = performance.now();
+    yStage.innerHTML = '<div class="dg-q">What day of the year is</div><div class="dg-date">' + q.d + ' ' + DG_MON[q.m] + ' ' + q.y + '</div><div class="dg-q">' + (dgLeap(q.y) ? 'a leap year' : 'an ordinary year') + '</div>';
+    yMsg.textContent = ''; yIn.value = ''; yIn.placeholder = 'day number'; kb(yIn);
+    yActs.innerHTML = '<button class="primary-btn" data-ya="check">Check (Enter)</button>';
+    dyHeader();
+  }
+  function dyHeader() {
+    var md = dy.times.length ? median(dy.times) : 0;
+    $('dy-info').textContent = DY_LV[dy.lv];
+    $('dy-score').textContent = dy.n ? dy.ok + '/' + dy.n + (md ? ' \u00b7 ' + fmtS(md) : '') : '--';
+  }
+  function dyCheck() {
+    if (!dy || dy.phase !== 'ask') return;
+    var v = yIn.value.replace(/[^0-9]/g, ''); if (v === '') { yMsg.textContent = 'Type the day number.'; return; }
+    var q = dy.q, n = +v, ms = Math.round(performance.now() - dy.t0), ok = n === q.n;
+    dy.phase = 'result'; dy.n++; if (ok) { dy.ok++; dy.times.push(ms); }
+    gmRecord('dy', { lv: q.lv, n: q.n, ok: ok ? 1 : 0, ms: ms, got: n });
+    yMsg.innerHTML = (ok ? '<b style="color:#56d364">\u2713 Correct</b> \u00b7 ' + fmtS(ms) + ' \u00b7 the ' + dyOrd(q.n) + ' day' : '<b style="color:#ff7b72">Not quite</b> \u00b7 you said ' + n + ', it is the ' + dyOrd(q.n) + ' day (<b>' + q.n + '</b>)') + '<br><span style="font-size:12px">' + dyWhy(q) + '</span>';
+    yIn.value = ''; yIn.placeholder = 'Enter = next'; dyHeader();
+    yActs.innerHTML = '<button class="primary-btn" data-ya="next">Next (Enter)</button>';
+  }
+  yActs.addEventListener('click', function (e) {
+    var b = e.target, a = b && b.getAttribute ? b.getAttribute('data-ya') : null; if (!a || !dy) return;
+    if (a === 'check') dyCheck(); else if (a === 'next') dyNext();
+  });
+  yIn.addEventListener('input', function () {
+    if (!dy || dy.phase !== 'ask') { yIn.value = ''; return; }
+    yIn.value = yIn.value.replace(/[^0-9]/g, '');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.repeat || curView !== 'dy-view' || !dy) return;
+    e.preventDefault();
+    if (dy.phase === 'ask') dyCheck(); else if (dy.phase === 'result') dyNext();
+  });
+  function dyStop() { dy = null; letSleep(); }
+  $('dy-end').addEventListener('click', function () { dyStop(); openDySetup(); });
+  function dyStats() {
+    var a = store.extra.dy || [], h = '';
+    if (!a.length) return '<div class="empty-note">No answers yet.</div>';
+    DY_LV.forEach(function (nm, lv) {
+      var r = a.filter(function (x) { return x.lv === lv; }); if (!r.length) return;
+      var okr = r.filter(function (x) { return x.ok; }), ts = okr.map(function (x) { return x.ms; });
+      h += '<div class="st-row"><b>' + nm + '</b><span>' + Math.round(okr.length / r.length * 100) + '% right \u00b7 ' + r.length + ' answers' + (ts.length ? ' \u00b7 median ' + fmtS(median(ts)) : '') + '</span>' + (ts.length >= 6 ? '<span class="tr">' + trendText(ts) + '</span>' + spark(ts.slice(-30)) : '') + '</div>';
+    });
+    return h;
+  }
+
   // ---------------- GLANCE COUNT ----------------
   var GL_LV = [['Warm-up', 10, 25], ['Easy', 25, 40], ['Medium', 40, 70], ['Hard', 70, 110], ['Crowd', 110, 170], ['Stadium', 170, 260]];
   var GL_SCENES = {
@@ -4587,7 +4883,7 @@ input,textarea,select{font-size:16px}
   }
 
   // ---------- views ----------
-  var VIEWS = ['menu-view', 'setup-view', 'game-view', 'end-view', 'stats-view', 'extras-view', 'cards-setup-view', 'cards-view', 'cards-recall-view', 'pi-view', 'exam-setup-view', 'exam-view', 'exam-report-view', 'sprint-setup-view', 'ref-view', 'gm-hub-view', 'gm-setup-view', 'gm-play-view', 'nim-setup-view', 'nim-view', 'gl-setup-view', 'gl-view', 'mem-setup-view', 'mem-view', 'dht-setup-view', 'dht-view', 'tz-setup-view', 'tz-view', 'dg-setup-view', 'dg-view'];
+  var VIEWS = ['menu-view', 'setup-view', 'game-view', 'end-view', 'stats-view', 'extras-view', 'cards-setup-view', 'cards-view', 'cards-recall-view', 'pi-view', 'exam-setup-view', 'exam-view', 'exam-report-view', 'sprint-setup-view', 'ref-view', 'gm-hub-view', 'gm-setup-view', 'gm-play-view', 'nim-setup-view', 'nim-view', 'gl-setup-view', 'gl-view', 'mem-setup-view', 'mem-view', 'dht-setup-view', 'dht-view', 'tz-setup-view', 'tz-view', 'dg-setup-view', 'dg-view', 'dy-setup-view', 'dy-view', 'settings-view', 'hooks-view'];
   var curView = 'menu-view';
   function showView(id) {
     curView = id;
@@ -4597,7 +4893,7 @@ input,textarea,select{font-size:16px}
   }
   // Letters live under Extras, so their screens go back there instead of the main menu.
   function goHome() {
-    if (curMode === 'l') openExtras(); else { updateMenu(); showView('menu-view'); }
+    if (curMode === 'l' && homeCfg().indexOf('l') < 0) openExtras(); else { updateMenu(); showView('menu-view'); }
   }
 
   // ---------- Test setup: dual range sliders ----------
@@ -4657,20 +4953,33 @@ input,textarea,select{font-size:16px}
   // Time estimate: your own recent speed and accuracy in this topic (sensible defaults until you have some),
   // the time a miss really costs (the 1 s hold, reading the answer, typing it in), a slow drift as you tire,
   // and the short breathing break every 50 questions.
-  function paceFor(mode, weak, timer) {
+  function paceFor(mode, weak, timer, o) {
     var d = { x: { ta: 3.2, acc: 0.85 }, m: { ta: 2.8, acc: 0.86 }, s: { ta: 3.4, acc: 0.82 }, c: { ta: 5.0, acc: 0.76 }, l: { ta: 2.2, acc: 0.9 } }[mode] || { ta: 3.5, acc: 0.82 };
     var n = 0, t = 0, c = 0;
     history.filter(function (h) { return h.mode === mode && (h.k === 'test' || h.k === 'retry') && h.n >= 5; }).slice(-8).forEach(function (h) { n += h.n; t += h.avg * h.n; c += h.c; });
     var w = Math.min(1, n / 60), ta = d.ta, acc = d.acc;
     if (n) { ta = d.ta * (1 - w) + (t / n) * w; acc = d.acc * (1 - w) + (c / n) * w; }
+    if (!weak && o) {   // your own speed on the facts in this exact range
+      try {
+        var ts = [];
+        poolKeysFor(mode, o).forEach(function (k) { var r = facts[k]; if (r && r.st === 'review' && r.t > 0) ts.push(r.t); });
+        if (ts.length >= 6) { ts.sort(function (a, b) { return a - b; }); var rm = ts[ts.length >> 1] / 1000 * 1.05, rw = Math.min(0.8, ts.length / 25); ta = ta * (1 - rw) + rm * rw; }
+      } catch (e) {}
+    }
     if (weak) { acc = Math.min(acc, 0.7); ta *= 1.25; }
     ta = Math.min(ta, timer * 0.85);
     return { ta: ta, acc: acc };
   }
   function estimateSecs(o) {
-    var p = paceFor(curMode, o.weak, o.timer);
-    var okT = p.ta + 0.8;                                           // answer + the feedback flash before the next card
-    var missT = Math.min(o.timer, p.ta * 1.6 + 1.2) + 1.0 + 2.8;    // wait, the 1 s hold, read it, type it in
+    var p = paceFor(curMode, o.weak, o.timer, o);
+    function ovh(cat, def) {   // measured seconds per question beyond the answer itself (flash, hold, reading a miss)
+      var ms = curMode === 'x' ? ['m', 's', 'c'] : [curMode], n = 0, t = 0;
+      ms.forEach(function (m) { var e = paceVal(m, cat); if (e) { n += e.n; t += e.s * e.n; } });
+      if (!n) return def;
+      var w = Math.min(1, n / 25); return def * (1 - w) + (t / n) * w;
+    }
+    var okT = p.ta + ovh('to', 0.8);                                           // answer + the feedback flash before the next card
+    var missT = Math.min(o.timer, p.ta * 1.6 + 1.2) + ovh('tx', 3.8);    // wait, the 1 s hold, read it, type it in
     var perQ = p.acc * okT + (1 - p.acc) * missT;
     var total = 0, left = o.count, chunk = 0;
     while (left > 0) {
@@ -4679,6 +4988,66 @@ input,textarea,select{font-size:16px}
       if (left >= 10) total += 9;                                         // breathing break
     }
     return total * 1.03;
+  }
+  // ---- Today's session: the real minimum (every answer right first time) and a likely time at your own accuracy,
+  // built from how long you actually take per question in each section, not a flat guess.
+  function paceVal(m, cat) { var e = ((store.extra.pace || {})[m] || {})[cat]; return e && e.n > 0 ? e : null; }
+  function mean(arr) { return arr.length ? arr.reduce(function (p, q) { return p + q; }, 0) / arr.length : 0; }
+  function okDefault(m) {   // from how fast you answer the facts themselves (their running average), else a typical value
+    var ts = [];
+    learnKeys(m).forEach(function (k) { var r = facts[k]; if (r && r.st === 'review' && r.t > 0) ts.push(r.t); });
+    ts.sort(function (a, b) { return a - b; });
+    return ts.length >= 5 ? ts[ts.length >> 1] / 1000 + 1.1 : 3.8;
+  }
+  function paceFor2(m) {
+    var okD = okDefault(m), eo = paceVal(m, 'o'), ex = paceVal(m, 'x'), ei = paceVal(m, 'i');
+    var ok = eo ? okD * (1 - Math.min(1, eo.n / 12)) + eo.s * Math.min(1, eo.n / 12) : okD;
+    var miss = ex ? (ok * 2 + 2.5) * (1 - Math.min(1, ex.n / 8)) + ex.s * Math.min(1, ex.n / 8) : ok * 2 + 2.5;
+    var intro = ei ? 9 * (1 - Math.min(1, ei.n / 8)) + ei.s * Math.min(1, ei.n / 8) : 9;
+    var no = eo ? eo.n : 0, nx = ex ? ex.n : 0;
+    var acc = (no + 17) / (no + nx + 20);          // blends a 85% starting guess with what has actually happened
+    acc = Math.max(0.5, Math.min(0.98, acc));
+    return { ok: ok, miss: miss, intro: intro, acc: acc };
+  }
+  function planToday() {
+    var now = Date.now(), tMin = 0, tLik = 0, qMin = 0, qLik = 0, nNew = 0, any = 0;
+    ['m', 's', 'c'].forEach(function (m) {
+      var p = paceFor2(m), dueN = 0, need = 0, fresh = 0;
+      learnKeys(m).forEach(function (k) {
+        var r = facts[k];
+        if (!r || r.st === 'new') fresh++;
+        else if (r.st === 'learn' || r.st === 'relearn') need += r.step === 1 ? 1 : 2;
+        else if (r.due <= now) dueN++;
+      });
+      var newN = Math.min(fresh, Math.max(0, quotaFor(m) - introducedToday(m)));
+      any += dueN + need + newN; nNew += newN;
+      tMin += (dueN + need + newN * 2) * p.ok + newN * p.intro; qMin += dueN + need + newN * 2;
+      var fq = (1 - p.acc) / p.acc, c1 = p.ok + fq * p.miss, q1 = 1 + fq;
+      tLik += dueN * (p.ok + (1 - p.acc) * (p.miss + 2 * c1)) + need * c1 * 1.08 + newN * (p.intro + 2 * c1 * 1.08);
+      qLik += dueN * (1 + (1 - p.acc) * (1 + 2 * q1)) + need * q1 * 1.08 + newN * 2 * q1 * 1.08;
+    });
+    if (!any) return null;
+    function capIt(t, q) { var f = q > SESSION_CAP ? SESSION_CAP / q : 1; return t * f + Math.floor(Math.max(0, q * f - 1) / BREAK_EVERY) * 11; }
+    var mn = capIt(tMin, qMin), lk = Math.max(mn, capIt(tLik, qLik));
+    return { min: mn, likely: lk, q: Math.round(Math.min(qMin + nNew, SESSION_CAP)), capped: qMin > SESSION_CAP };
+  }
+  function planAhead() {
+    var now = Date.now(), n = 0, ts = [], acc = [];
+    ['m', 's', 'c'].forEach(function (m) { learnKeys(m).forEach(function (k) { var r = facts[k]; if (r && r.st === 'review' && r.due > now) { n++; var p = paceFor2(m); ts.push(p.ok + (1 - p.acc) * p.miss); } }); });
+    if (!n) return null;
+    var q = Math.max(AHEAD_CAP, Math.min(40, n));
+    return q * mean(ts);
+  }
+  function minTxt(sec) {
+    var m = sec / 60;
+    if (m < 0.75) return 'under a minute';
+    if (m < 10) return (Math.round(m * 2) / 2).toString().replace('.5', '\u00bd') + ' min';
+    return Math.round(m) + ' min';
+  }
+  function planText(pl) {
+    var a = minTxt(pl.min), b = minTxt(pl.likely);
+    if (a === b) return 'about ' + a;
+    return 'at least ' + a + ' \u00b7 likely ' + b;
   }
   function fmtDur(sec) {
     if (sec < 45) return 'under a minute';
@@ -4700,7 +5069,7 @@ input,textarea,select{font-size:16px}
   function persist() { if (applying) return; settings[curMode] = readControls(); save(); refreshSetupUI(); }
   function applyControls(o) {
     applying = true;
-    $('timer-slider').value = o.timer; setCount(o.count); $('weak-chk').checked = !!o.weak; $('confirm-chk').checked = !!o.confirm; $('easy-chk').checked = !!o.skipEasy;
+    $('timer-slider').value = o.timer; setCount(o.count); $('weak-chk').checked = !!o.weak; syncWeakUI(true); $('confirm-chk').checked = !!o.confirm; $('easy-chk').checked = !!o.skipEasy;
     if (curMode === 'x') { /* nothing to set */ }
     else if (curMode === 'm') {
       duals.a.mn.value = o.amin; duals.a.mx.value = o.amax; duals.b.mn.value = o.bmin; duals.b.mx.value = o.bmax;
@@ -4723,7 +5092,17 @@ input,textarea,select{font-size:16px}
   });
   $('limit-num').addEventListener('change', function () { setCount(readCount()); persist(); });
   $('limit-num').addEventListener('focus', function () { try { this.select(); } catch (e) {} });
-  $('weak-chk').addEventListener('change', persist);
+  function syncWeakUI(instant) {
+    var on = $('weak-chk').checked, w = $('range-wrap'), h = $('weak-hint');
+    function set(el, off) {
+      if (instant) { el.classList.add('instant'); void el.offsetWidth; } else el.classList.remove('instant');
+      el.classList.toggle('off', off); el.setAttribute('aria-hidden', off ? 'true' : 'false');
+      try { el.inert = off; } catch (e) {}
+      if (instant) { void el.offsetWidth; el.classList.remove('instant'); }
+    }
+    set(w, on); set(h, !on);
+  }
+  $('weak-chk').addEventListener('change', function () { syncWeakUI(false); persist(); });
   $('confirm-chk').addEventListener('change', persist);
   $('easy-chk').addEventListener('change', persist);
 
@@ -4761,6 +5140,7 @@ input,textarea,select{font-size:16px}
 
   // ---------- menu ----------
   function updateMenu() {
+    applyHome(false); updateExtraProgress();
     var all = overview(['m', 's', 'c']), now = Date.now();
     var nowN = all.due + all.learn, parts = [];
     var allDone = all.total > 0 && all.mastered === all.total;
@@ -4769,8 +5149,8 @@ input,textarea,select{font-size:16px}
     if (wAll) parts.push(wAll + ' weak spot' + (wAll === 1 ? '' : 's'));
     if (all.soon) parts.push(all.soon + ' more within 24 h');
     if (all.newLeft) parts.push('up to ' + all.newLeft + ' new');
-    var load = nowN + all.newLeft * 3;
-    if (load > 0) parts.push(fmtDur(load * 4.8));
+    if (nowN + all.newLeft > 0) { var pl = planToday(); if (pl) parts.push(planText(pl)); }
+    else { var pa = planAhead(); if (pa) parts.push('practise ahead: about ' + minTxt(pa)); }
     $('today-line').textContent = (allDone ? 'Everything mastered \ud83c\udfc6 · ' : '') + parts.join(' · ');
     $('today-btn').textContent = (nowN + all.newLeft === 0) ? (allDone ? 'All reviews done. Practise ahead' : 'Nothing due. Practise ahead') : (allDone ? 'Start maintenance session' : "Start today's session");
     $('mastery-note').classList.toggle('hidden', !allDone);
@@ -4796,7 +5176,7 @@ input,textarea,select{font-size:16px}
     $('exam-open').textContent = savedExam() ? 'Exam mode \u00b7 unfinished exam' : 'Exam mode';
     renderResume(); updateSaveNote();
   }
-  function openExtras() {
+  function updateExtraProgress() {
     var o = overview(['l']);
     $('prog-l').textContent = o.mastered + ' of ' + o.total + ' mastered · ' + (o.due + o.learn) + ' due · ' + o.newLeft + ' new today';
     $('bar-l').style.width = (o.total ? o.mastered / o.total * 100 : 0) + '%';
@@ -4808,6 +5188,9 @@ input,textarea,select{font-size:16px}
     $('prog-cards').textContent = parts.length ? parts.join(' · ') : 'Memorise a shuffled deck, or practise Hi-Lo counting';
     var pi = store.extra.pi;
     $('prog-pi').textContent = pi.known ? pi.known + ' digits learned · best recital ' + pi.best : 'Learn the digits 5 at a time';
+  }
+  function openExtras() {
+    updateExtraProgress();
     showView('extras-view');
   }
   $('extras-btn').addEventListener('click', openExtras);
@@ -4891,8 +5274,8 @@ input,textarea,select{font-size:16px}
     function X(i) { return L + (W - L - R) * i / (pts.length - 1); }
     function Y(v) { return T + (H - T - B) * (1 - v / max); }
     var line = pts.map(function (p, i) { return X(i).toFixed(1) + ',' + Y(p.v).toFixed(1); }).join(' ');
-    var g = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(2).toFixed(1) + '" y2="' + Y(2).toFixed(1) + '" stroke="#2ea44f" stroke-dasharray="4 3" stroke-width="1"/>' +
-      '<text x="' + (L + 2) + '" y="' + (Y(2) + 11).toFixed(1) + '" style="fill:#56d364">2 s goal</text>' +
+    var g = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(goalMs() / 1000).toFixed(1) + '" y2="' + Y(goalMs() / 1000).toFixed(1) + '" stroke="#2ea44f" stroke-dasharray="4 3" stroke-width="1"/>' +
+      '<text x="' + (L + 2) + '" y="' + (Y(goalMs() / 1000) + 11).toFixed(1) + '" style="fill:#56d364">' + (goalMs() / 1000).toFixed(1).replace(/\.0$/, '') + ' s goal</text>' +
       '<text x="' + (L - 4) + '" y="' + (Y(0) + 3) + '" text-anchor="end">0</text><text x="' + (L - 4) + '" y="' + (Y(max) + 3) + '" text-anchor="end">' + max + 's</text>';
     var dots = pts.map(function (p, i) { return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="3" fill="#58a6ff"/>'; }).join('');
     function lab(p) { return new Date(p.ts).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }); }
@@ -5003,10 +5386,239 @@ input,textarea,select{font-size:16px}
     renderStats(statsMode); updateMenu();
   });
 
+  // ---------------- SETTINGS: goals, ghost marker, hooks ----------------
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function hintsOn() { return store.settings.hints !== false; }
+  function hookOf(k) { var h = store.settings.hooks; return (h && h[k]) || ''; }
+  function hintHTML(f) {
+    if (!hintsOn()) return '';
+    var h = '<div class="hint-text">' + f.hint + '</div>', k = hookOf(f.key);
+    if (k) h += '<div class="hint-text hook"><b>Your hook:</b> ' + esc(k) + '</div>';
+    return h;
+  }
+  function hookCount() { var h = store.settings.hooks || {}, n = 0, k; for (k in h) if (h[k]) n++; return n; }
+  var UI_Q = { m: [2, 30, 'Multiplication'], s: [1, 20, 'Squares'], c: [1, 12, 'Cubes'], l: [1, 15, 'Letters'] };
+  function quotaNow(m) { return store.settings.quota[m] || QUOTA[m].def; }
+  function syncSettingsUI() {
+    var st = store.settings, g = goalMs() / 1000;
+    $('goal-slider').value = g; $('goal-val').textContent = g.toFixed(1) + ' s';
+    $('goal-auto').checked = st.goalAuto !== false;
+    $('quota-auto').checked = st.quotaAuto !== false;
+    $('quota-rows').innerHTML = ['m', 's', 'c', 'l'].map(function (m) {
+      var v = quotaNow(m), L = UI_Q[m];
+      return '<div class="stepper"><span class="nm">' + L[2] + '</span><span class="ctl"><button data-q="' + m + '" data-d="-1"' + (v <= L[0] ? ' disabled' : '') + ' aria-label="Fewer">&minus;</button><b>' + v + '</b><button data-q="' + m + '" data-d="1"' + (v >= L[1] ? ' disabled' : '') + ' aria-label="More">+</button></span></div>';
+    }).join('');
+    var gm = st.ghost || 'best';
+    Array.prototype.forEach.call($('ghost-tabs').querySelectorAll('[data-gh]'), function (b) { b.classList.toggle('active', b.getAttribute('data-gh') === gm); });
+    $('hints-on').checked = hintsOn();
+    $('hooks-count').textContent = hookCount() ? '· ' + hookCount() + ' saved' : '';
+    var w = $('hooks-open'), off = !hintsOn();
+    w.classList.add('instant'); void w.offsetWidth; w.classList.toggle('off', off); w.setAttribute('aria-hidden', off ? 'true' : 'false'); try { w.inert = off; } catch (e) {} void w.offsetWidth; w.classList.remove('instant');
+  }
+  function setHooksRow() {
+    var w = $('hooks-open'), off = !hintsOn();
+    w.classList.remove('instant'); w.classList.toggle('off', off); w.setAttribute('aria-hidden', off ? 'true' : 'false'); try { w.inert = off; } catch (e) {}
+  }
+  $('goal-slider').addEventListener('input', function () { $('goal-val').textContent = (+this.value).toFixed(1) + ' s'; });
+  $('goal-slider').addEventListener('change', function () { store.settings.goal = Math.round(+this.value * 1000); save(); });
+  $('goal-auto').addEventListener('change', function () { store.settings.goalAuto = this.checked; save(); });
+  $('quota-auto').addEventListener('change', function () { store.settings.quotaAuto = this.checked; save(); });
+  $('quota-rows').addEventListener('click', function (e) {
+    var b = e.target; if (!b.getAttribute || !b.getAttribute('data-q')) return;
+    var m = b.getAttribute('data-q'), L = UI_Q[m], v = Math.max(L[0], Math.min(L[1], quotaNow(m) + (+b.getAttribute('data-d'))));
+    store.settings.quota[m] = v;
+    var d = dayStr(Date.now()); store.cap[d] = store.cap[d] || {}; store.cap[d][m] = v;
+    save(); syncSettingsUI();
+  });
+  $('ghost-tabs').addEventListener('click', function (e) { var b = e.target, v = b.getAttribute && b.getAttribute('data-gh'); if (!v) return; store.settings.ghost = v; save(); syncSettingsUI(); });
+  $('hints-on').addEventListener('change', function () { store.settings.hints = this.checked; save(); setHooksRow(); });
+  $('hooks-btn').addEventListener('click', openHooks);
+  // ---- hooks editor ----
+  var hk = { tab: 'm', grp: 0, sel: null };
+  var HK_GRP = { m: { n: 12, lab: function (i) { return 13 + i; }, cols: 6 }, s: { n: 10, lab: function (i) { return (i * 10 + 1) + '\u2013' + (i * 10 + 10); }, cols: 5 }, c: { n: 3, lab: function (i) { return (i * 10 + 1) + '\u2013' + (i * 10 + 10); }, cols: 3 }, l: { n: 0 } };
+  function hkItems() {
+    var t = hk.tab, g = hk.grp, out = [], i, n;
+    if (t === 'm') { var a = 13 + g; for (i = 1; i <= 24; i++) out.push({ key: multKey(a, i), q: a + ' \u00d7 ' + i, tl: a + '\u00d7' + i, v: a * i }); }
+    else if (t === 's') { for (i = 1; i <= 10; i++) { n = g * 10 + i; out.push({ key: 's:' + n, q: n + '\u00b2', tl: n + '\u00b2', v: n * n }); } }
+    else if (t === 'c') { for (i = 1; i <= 10; i++) { n = g * 10 + i; out.push({ key: 'c:' + n, q: n + '\u00b3', tl: n + '\u00b3', v: n * n * n }); } }
+    else { for (i = 1; i <= 26; i++) out.push({ key: 'l:' + i, q: letterOf(i) + ' = ' + i, tl: letterOf(i), v: i }); }
+    return out;
+  }
+  function hkGroupHas(t, g) {
+    var save = [hk.tab, hk.grp], r = false; hk.tab = t; hk.grp = g;
+    hkItems().forEach(function (x) { if (hookOf(x.key)) r = true; });
+    hk.tab = save[0]; hk.grp = save[1]; return r;
+  }
+  function hkRender() {
+    Array.prototype.forEach.call($('hk-tabs').querySelectorAll('[data-hkt]'), function (b) { b.classList.toggle('active', b.getAttribute('data-hkt') === hk.tab); });
+    var G = HK_GRP[hk.tab], ch = $('hk-chips');
+    if (G.n) {
+      ch.style.display = 'grid'; ch.style.gridTemplateColumns = 'repeat(' + G.cols + ',1fr)';
+      var h = '', i; for (i = 0; i < G.n; i++) h += '<button class="hk-chip' + (i === hk.grp ? ' active' : '') + '" data-hkg="' + i + '">' + G.lab(i) + (hkGroupHas(hk.tab, i) ? '<i></i>' : '') + '</button>';
+      ch.innerHTML = h;
+    } else { ch.style.display = 'none'; ch.innerHTML = ''; }
+    $('hk-grid').innerHTML = hkItems().map(function (x) { return '<button class="hk-tile' + (hookOf(x.key) ? ' has' : '') + (hk.sel && hk.sel.key === x.key ? ' sel' : '') + '" data-hki="' + x.key + '"><b>' + x.tl + '</b><span>' + x.v + '</span></button>'; }).join('');
+    var n = hookCount(); $('hk-count').textContent = n ? n + ' hook' + (n === 1 ? '' : 's') + ' saved. Tiles with a gold dot have one.' : 'No hooks yet. Tap a tile to add your first.';
+  }
+  function hkOpenEditor(key) {
+    var it = hkItems().filter(function (x) { return x.key === key; })[0]; if (!it) return;
+    hk.sel = it; $('hk-q').textContent = it.q + (hk.tab === 'l' ? '' : ' = ' + it.v); $('hk-a').textContent = hk.tab === 'l' ? 'Letter ' + it.tl + ' is number ' + it.v : 'The answer is ' + it.v;
+    $('hk-input').value = hookOf(key);
+    var w = $('hk-edit-wrap'); w.classList.remove('instant'); w.classList.remove('off'); w.setAttribute('aria-hidden', 'false'); try { w.inert = false; } catch (e) {}
+    hkRender();
+    setTimeout(function () { try { $('hk-input').focus(); } catch (e) {} }, 60);
+  }
+  function hkCloseEditor() { hk.sel = null; var w = $('hk-edit-wrap'); w.classList.remove('instant'); w.classList.add('off'); w.setAttribute('aria-hidden', 'true'); try { w.inert = true; } catch (e) {} $('hk-input').blur(); hkRender(); }
+  function hkSave(txt) {
+    if (!hk.sel) return;
+    store.settings.hooks = store.settings.hooks || {}; store.settings.hooks[hk.sel.key] = String(txt).trim().slice(0, 90); save();
+  }
+  $('hk-tabs').addEventListener('click', function (e) { var t = e.target.getAttribute && e.target.getAttribute('data-hkt'); if (!t) return; hk.tab = t; hk.grp = 0; hkCloseEditor(); });
+  $('hk-chips').addEventListener('click', function (e) { var b = e.target; while (b && b.getAttribute && !b.getAttribute('data-hkg') && b.parentNode && b.id !== 'hk-chips') b = b.parentNode; var g = b && b.getAttribute && b.getAttribute('data-hkg'); if (g === null || g === undefined) return; hk.grp = +g; hkCloseEditor(); });
+  $('hk-grid').addEventListener('click', function (e) { var b = e.target; while (b && b.getAttribute && !b.getAttribute('data-hki') && b.parentNode && b.id !== 'hk-grid') b = b.parentNode; var k = b && b.getAttribute && b.getAttribute('data-hki'); if (k) hkOpenEditor(k); });
+  $('hk-save').addEventListener('click', function () { hkSave($('hk-input').value); hkCloseEditor(); });
+  $('hk-clear').addEventListener('click', function () { hkSave(''); hkCloseEditor(); });
+  $('hk-close').addEventListener('click', hkCloseEditor);
+  $('hk-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); hkSave(this.value); hkCloseEditor(); } });
+  $('hk-back').addEventListener('click', function () { hk.sel = null; openSettings(); });
+  function openHooks() { hk.sel = null; var w = $('hk-edit-wrap'); w.classList.add('instant', 'off'); hkRender(); showView('hooks-view'); }
+  // ---- ghost marker on the timer bar ----
+  function ghostFor(f) {
+    var mode = store.settings.ghost || 'best';
+    if (mode === 'off' || f.fac || f.free) return 0;
+    var r = facts[f.key]; if (!r || r.st === 'new') return 0;
+    var ms = mode === 'last' ? r.pv : r.fast;
+    return (ms > 0 && ms < f.lim * 0.96) ? ms : 0;
+  }
+  function setGhost(f) {
+    var g = ghostFor(f), el = $('ghost'), tg = $('ghost-tag');
+    f.ghostMs = g; f.ghostKind = (store.settings.ghost || 'best');
+    if (!g) { el.classList.remove('on'); tg.classList.remove('on'); return; }
+    var pct = Math.max(5, Math.min(95, (f.lim - g) / f.lim * 100));
+    f.ghostPct = pct; el.style.left = pct + '%'; tg.style.left = Math.max(12, Math.min(88, pct)) + '%';
+    tg.textContent = (f.ghostKind === 'last' ? 'last ' : 'best ') + (g / 1000).toFixed(1) + 's'; tg.classList.remove('past');
+    el.classList.add('on'); tg.classList.add('on');
+  }
+  function ghostVerdict(ms, f, prevFast) {
+    if (!f.ghostMs) return '';
+    var d = (ms - f.ghostMs) / 1000, nm = f.ghostKind === 'last' ? 'last time' : 'your best';
+    if (f.ghostKind !== 'last' && prevFast > 0 && ms < prevFast) return '<div class="hint-text" style="color:#56d364;font-weight:700">New best! ' + (-d).toFixed(1) + 's faster</div>';
+    return d <= 0 ? '<div class="hint-text" style="color:#56d364">' + (-d).toFixed(1) + 's faster than ' + nm + '</div>' : '<div class="hint-text">' + d.toFixed(1) + 's behind ' + nm + '</div>';
+  }
+
+  // ---------------- HOME SCREEN LAYOUT (Settings) ----------------
+  var HOME_ITEMS = [
+    { id: 'm', name: 'Multiplication', desc: 'Tables 13 to 24, learn and test', grp: 'Maths & letters' },
+    { id: 's', name: 'Squares to 100', desc: 'Learn and test', grp: 'Maths & letters' },
+    { id: 'c', name: 'Cubes to 30', desc: 'Learn and test', grp: 'Maths & letters' },
+    { id: 'l', name: 'Letters to 26', desc: 'A = 1 up to Z = 26', grp: 'Maths & letters' },
+    { id: 'add', name: 'Running addition', desc: 'Numbers flash by, then type the total', grp: 'Maths & letters' },
+    { id: 'cards', name: 'Cards', desc: 'Memorise a deck or practise Hi-Lo counting', grp: 'Memory' },
+    { id: 'pi', name: 'Digits of pi', desc: 'Learn the digits 5 at a time', grp: 'Memory' },
+    { id: 'games', name: 'Games', desc: 'Every game in one place', grp: 'Games' },
+    { id: 'ref', name: 'Reference sheet', desc: 'Powers of 2, primes, fractions as decimals', grp: 'Reference' }
+  ];
+  var HOME_GROUPS = ['Maths & letters', 'Memory', 'Games', 'Reference'];
+  var SHORT_SYM = { sprint: '60s', ana: 'Aa', g24: '24', cd: '#', rom: 'IV', nim: '|||', gl: '\u2022\u2022\u2022', mem: '123', dht: '\u00d72', dg: 'Dd', dy: '238', tz: 'GMT' };
+  var SHORT_COL = { sprint: 'l', ana: 'm', g24: 'p', cd: 'c', rom: 'k', nim: 'l', gl: 's', mem: 'p', dht: 'c', dg: 'm', dy: 's', tz: 'k' };
+  var SHORT_DESC = { sprint: 'As many right answers as you can in a minute' };
+  ['sprint', 'ana', 'g24', 'cd', 'rom', 'nim', 'gl', 'mem', 'dht', 'dg', 'dy', 'tz'].forEach(function (g) {
+    HOME_ITEMS.push({ id: 'g:' + g, name: g === 'sprint' ? '60-second sprint' : GM_NAMES[g], desc: SHORT_DESC[g] || '', grp: 'Game shortcuts', game: g });
+  });
+  var HOME_BY = {}; HOME_ITEMS.forEach(function (it) { HOME_BY[it.id] = it; });
+  var HOME_DEFAULT = ['m', 's', 'c'], HOME_NODES = {}, homeSig = '', gameFromHome = false;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hid]'), function (n) { HOME_NODES[n.getAttribute('data-hid')] = n; });
+  function homeCfg() {
+    var h = store.settings.home, out = [];
+    if (!h || !Array.isArray(h.on)) return HOME_DEFAULT.slice();
+    h.on.forEach(function (id) { if (HOME_BY[id] && out.indexOf(id) < 0) out.push(id); });
+    return out;
+  }
+  function setHome(arr) { store.settings.home = { on: arr }; save(); applyHome(true); }
+  function shortcutNode(g) {
+    var d = document.createElement('div'); d.className = 'topic solo'; d.setAttribute('data-hid', 'g:' + g);
+    d.innerHTML = '<div class="topic-head"><span class="sym ' + (SHORT_COL[g] || 'p') + '" style="font-size:' + (SHORT_SYM[g].length > 3 ? 13 : 15) + 'px;letter-spacing:-.3px">' + SHORT_SYM[g] + '</span><div><b>' + (g === 'sprint' ? '60-second sprint' : GM_NAMES[g]) + '</b></div></div><div class="topic-btns"><button class="primary-btn" data-open="' + g + '">Play</button></div>';
+    return d;
+  }
+  function homeNode(id) {
+    if (HOME_NODES[id]) return HOME_NODES[id];
+    var it = HOME_BY[id]; if (it && it.game) HOME_NODES[id] = shortcutNode(it.game);
+    return HOME_NODES[id];
+  }
+  function applyHome(force) {
+    var on = homeCfg(), sig = on.join(',');
+    if (!force && sig === homeSig) return;
+    homeSig = sig;
+    var hs = $('home-slot'), es = $('extras-slot'), groups = {};
+    hs.textContent = ''; es.textContent = '';
+    on.forEach(function (id) { var n = homeNode(id); if (n) hs.appendChild(n); });
+    HOME_ITEMS.forEach(function (it) { if (!it.game && on.indexOf(it.id) < 0) (groups[it.grp] = groups[it.grp] || []).push(it); });
+    var any = false;
+    HOME_GROUPS.forEach(function (g) {
+      if (!groups[g]) return; any = true;
+      var h = document.createElement('h3'); h.className = 'grp'; h.textContent = g; es.appendChild(h);
+      groups[g].forEach(function (it) { es.appendChild(homeNode(it.id)); });
+    });
+    if (!any) { var e = document.createElement('div'); e.className = 'hs-empty'; e.textContent = 'Everything is on your home screen. Change that in Settings.'; es.appendChild(e); }
+  }
+  $('home-slot').addEventListener('click', function (e) {
+    var b = e.target, g = b && b.getAttribute ? b.getAttribute('data-open') : null;
+    if (g) { gameFromHome = true; openGame(g); }
+  });
+  function openGame(g) {
+    if (g === 'sprint') openSprintSetup(); else if (g === 'nim') openNimSetup(); else if (g === 'gl') openGlSetup(); else if (g === 'mem') openMemSetup(); else if (g === 'dht') openDhtSetup(); else if (g === 'tz') openTzSetup(); else if (g === 'dg') openDgSetup(); else if (g === 'dy') openDySetup(); else if (g) openGmSetup(g);
+  }
+  function hsRow(it, pos, n, on) {
+    var acts = on
+      ? '<button class="hs-b" data-hs="up" data-id="' + it.id + '"' + (pos === 0 ? ' disabled' : '') + ' aria-label="Move up">\u25b2</button><button class="hs-b" data-hs="down" data-id="' + it.id + '"' + (pos === n - 1 ? ' disabled' : '') + ' aria-label="Move down">\u25bc</button><button class="hs-b rm" data-hs="rm" data-id="' + it.id + '" aria-label="Remove from home screen">\u2715</button>'
+      : '<button class="hs-b add" data-hs="add" data-id="' + it.id + '">Add</button>';
+    return '<div class="gitem"><div class="grow"><div class="gtxt"><b>' + it.name + '</b>' + (it.desc ? '<span class="sub">' + it.desc + '</span>' : '') + '</div><div class="hs-acts">' + acts + '</div></div></div>';
+  }
+  function renderHomeSettings() {
+    var on = homeCfg(), h = '<h3 class="grp">On your home screen</h3>';
+    h += on.length ? on.map(function (id, i) { return hsRow(HOME_BY[id], i, on.length, true); }).join('') : '<div class="hs-empty">Nothing here. Add something below.</div>';
+    ['Maths & letters', 'Memory', 'Games', 'Reference', 'Game shortcuts'].forEach(function (g) {
+      var rest = HOME_ITEMS.filter(function (it) { return it.grp === g && on.indexOf(it.id) < 0; });
+      if (!rest.length) return;
+      var rows = rest.map(function (it) { return hsRow(it, 0, 0, false); }).join('');
+      h += g === 'Game shortcuts' ? '<details class="hs-det"><summary>Add a game shortcut</summary>' + rows + '</details>' : '<h3 class="grp">Add: ' + g + '</h3>' + rows;
+    });
+    $('hs-body').innerHTML = h;
+  }
+  $('hs-body').addEventListener('click', function (e) {
+    var b = e.target; while (b && b.getAttribute && !b.getAttribute('data-hs') && b.parentNode && b.id !== 'hs-body') b = b.parentNode;
+    var a = b && b.getAttribute ? b.getAttribute('data-hs') : null, id = b && b.getAttribute ? b.getAttribute('data-id') : null; if (!a || !id) return;
+    var on = homeCfg(), i = on.indexOf(id);
+    if (a === 'add' && i < 0) on.push(id);
+    else if (a === 'rm' && i >= 0) on.splice(i, 1);
+    else if (a === 'up' && i > 0) { on[i] = on[i - 1]; on[i - 1] = id; }
+    else if (a === 'down' && i >= 0 && i < on.length - 1) { on[i] = on[i + 1]; on[i + 1] = id; }
+    setHome(on); renderHomeSettings();
+  });
+  $('hs-reset').addEventListener('click', function () { setHome(HOME_DEFAULT.slice()); renderHomeSettings(); });
+  function openSettings() { syncSettingsUI(); renderHomeSettings(); showView('settings-view'); }
+  $('settings-btn').addEventListener('click', openSettings);
+  $('settings-back').addEventListener('click', function () { updateMenu(); showView('menu-view'); });
+  // Option buttons fill each row evenly (3 + 2 instead of 3 + 1 lopsided).
+  function tabSpans(L) {
+    var n = L.length, mx = 0, i, c;
+    for (i = 0; i < n; i++) mx = Math.max(mx, String(L[i]).length);
+    c = n <= 3 ? n : (n === 4 ? (mx > 9 ? 2 : 4) : (n === 6 && mx <= 3 ? 6 : 3));
+    if (mx > 14 && c > 2) c = 2;
+    var rows = Math.ceil(n / c), out = [], left = n, r, k;
+    for (r = 0; r < rows; r++) { k = Math.ceil(left / (rows - r)); left -= k; for (i = 0; i < k; i++) out.push(12 / k); }
+    return out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs.wrap'), function (t) {
+    var bs = t.querySelectorAll('.etab'), sp = tabSpans(Array.prototype.map.call(bs, function (x) { return x.textContent; }));
+    Array.prototype.forEach.call(bs, function (x, i) { x.style.gridColumn = 'span ' + sp[i]; });
+  });
+
   // ---------- init ----------
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   idbInit();
   syncInit();
+  applyHome(true);
   updateMenu();
   showView('menu-view');
 })();
